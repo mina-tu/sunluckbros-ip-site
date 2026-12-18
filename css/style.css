@@ -1385,6 +1385,8 @@ html {
 
 .motion__head {
   max-width: 1100px;
+  /* 標題區往下移一點，離上方黑色留白遠一些 */
+  padding-top: clamp(24px, 3.4vw, 56px);
   /* 標題比卡片再往內縮一點（對齊設計稿） */
   padding-left: clamp(0px, 4.5vw, 64px);
   margin: 0;
@@ -1829,7 +1831,7 @@ html {
   margin: 0 auto;
   text-align: center;
   padding: 0 clamp(24px, 7vw, 120px);
-  transform: translateY(-6vw);
+  transform: translateY(-14vw);
   z-index: 2;
 }
 
@@ -1858,10 +1860,59 @@ html {
   transform: translateY(40px) scale(0.98);
 }
 
-@media (min-width: 769px) {
-  .adventure__line--small {
-    font-size: calc(clamp(12px, 4.4vw, 52px) - 10px);
-  }
+/* 分鏡文字：小字 SCENE 標籤 + 大寫粗體英文句 */
+/* 分鏡文字：英文句當大標（40px 上限，同全站標題層級），SCENE 標籤是小字 */
+.adventure__line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.15;
+}
+
+.adventure__scene {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.adventure__phrase {
+  display: block;
+  /* 英文句一律單行，不換行 */
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.adventure__line--sun .adventure__phrase,
+.adventure__line--final .adventure__phrase {
+  color: #ff5a00;
+}
+
+.adventure__line--final .adventure__phrase {
+  text-transform: none;
+}
+
+/* 最後一句：太陽升起——太陽周圍的暖光放大變亮 */
+.adventure__sunrise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 42% 38% at 50% 62%, rgba(255, 150, 40, 0.55) 0%, rgba(240, 90, 10, 0.22) 45%, rgba(0, 0, 0, 0) 75%);
+  opacity: 0;
+  transform: translateY(6%) scale(0.85);
+  transition: opacity 1.4s ease, transform 2.2s ease;
+}
+
+.adventure.is-sunrise .adventure__sunrise {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .adventure__icon {
@@ -1906,7 +1957,7 @@ html {
   }
 
   .adventure__line {
-    font-size: clamp(26px, 4vw, 52px);
+    font-size: clamp(26px, 3vw, 36px);
     max-width: 760px;
   }
 
@@ -1988,14 +2039,20 @@ html {
   .adventure__content {
     padding: 0 8px;
     width: 100%;
-    transform: translateY(calc(-20vh - 6vw));
+    /* 往下移，避開上方斜跑馬燈 banner */
+    transform: translateY(calc(-21vh - 6vw));
   }
 
   .adventure__line {
-    font-size: 20px;
+    /* 手機最長句（See you on the sunny side.）也要放得進一行 */
+    font-size: min(24px, 6vw);
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.15;
     max-width: 100%;
+  }
+
+  .adventure__scene {
+    font-size: 13px;
   }
 }
 
@@ -2820,10 +2877,9 @@ html {
   padding-top: 40px;
 }
 
-/* 副標左邊對齊大標：拿掉 .stake-desc 的左右內距 */
-.bybit-section .stake-desc {
-  padding-left: 0;
-  padding-right: 0;
+/* 大標下方沒有副標，拿掉大標的下外距 */
+.bybit-section .stake-title {
+  margin-bottom: 0;
 }
 
 .web3-showcase--bybit .web3-showcase__scenes {
@@ -2841,15 +2897,6 @@ html {
   height: 28%;
   background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0) 100%);
   pointer-events: none;
-}
-
-.web3-showcase__note {
-  grid-column: 1 / -1;
-  margin: 8px 0 0;
-  color: rgba(48, 48, 48, 0.78);
-  font-size: clamp(12px, 1.1cqi, 13px);
-  font-weight: 500;
-  line-height: 1.5;
 }
 
 /* Bybit 品牌金：金屬框不變，內底改金黃、光暈改暖色 */
@@ -2900,6 +2947,11 @@ html {
   .bybit-section {
     padding: 84px 0 96px;
   }
+
+  /* 手機的場景外框有藍框，標題下方多留一點空間 */
+  .bybit-section .stake-head {
+    margin-bottom: 28px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -2912,9 +2964,174 @@ html {
   .web3-showcase--bybit .web3-showcase__scene img {
     transform: translateY(-13%);
   }
+}
 
-  .web3-showcase__note {
-    margin-top: 2cqi;
-    font-size: max(10px, 3.2cqi);
+
+/* =========================
+   標題層級（晴天精神／一起共創；與關於晴天兄弟同一套）
+   大標＝英文大寫粗體 40px 上限；副標＝中文粗體約一半；內文＝較小、字重較輕、略淡
+========================= */
+.motion__title,
+.cta-title {
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.15;
+}
+
+.motion__title-en,
+.cta-title__en {
+  display: block;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.motion__title-zh,
+.cta-title__zh {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.motion__desc,
+.cta-section .cta-copy p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.motion__desc p,
+.footer-desc p {
+  margin: 0;
+}
+
+/* footer 標語字重比原本減 200（500→300） */
+.footer-desc p {
+  font-weight: 300;
+}
+
+.cta-section .cta-copy {
+  margin-top: 24px;
+}
+
+.cta-section .cta-copy--second {
+  margin-top: 0;
+}
+
+.footer-desc .footer-desc__sunny {
+  /* 700→500 */
+  font-weight: 500;
+  color: #ff5a00;
+}
+
+@media (max-width: 768px) {
+  .motion__title,
+  .cta-title {
+    font-size: 26px;
+  }
+
+  .motion__title-zh,
+  .cta-title__zh {
+    font-size: 16px;
+  }
+
+  .motion__desc,
+  .cta-section .cta-copy p {
+    font-size: 14px;
+  }
+}
+
+/* 手機版 STAKE / BYBIT 大標：一行就好；大標＋小字貼在一起，按鈕放在下面 */
+@media (max-width: 768px) {
+  .stake-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .stake-title {
+    font-size: min(34px, 8.4vw);
+    line-height: 1.15;
+    white-space: nowrap;
+    margin-bottom: 8px;
+  }
+
+  .stake-title .mobile-br {
+    display: none;
+  }
+
+  .stake-desc {
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .stake-go-btn {
+    align-self: flex-end;
+    margin: 20px 0 0;
+    gap: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+    border-width: 1.5px;
+    box-shadow: 0 0 0 1px rgba(255, 90, 0, 0.18) inset;
+  }
+
+  .bybit-section .stake-title {
+    margin-bottom: 0;
+  }
+}
+
+/* 場景按鈕（立即體驗／前往 Bybit）：四個角改成一般 90 度直角，不切角 */
+.web3-showcase__cta::before,
+.web3-showcase__cta::after,
+#stake .web3-showcase__cta::before,
+#stake .web3-showcase__cta::after {
+  clip-path: none;
+}
+
+/* THE SUNLUCK MINDSET 標題區：網頁版、手機版都置中 */
+.motion__head {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
+/* 晴天宇宙 voxel 物件：大／中／小三種尺寸，同一側上下兩個一定一大一小（js/script.js 輸送帶排列） */
+@media (min-width: 769px) {
+  .adventure {
+    --adv-l: clamp(180px, 15.5vw, 280px);
+    --adv-m: clamp(140px, 12.5vw, 225px);
+    --adv-s: clamp(110px, 9.5vw, 165px);
+  }
+  /* 左：01 大、03 小、05 中、07 小、09 中 */
+  .adventure .adventure__icon--01 { width: var(--adv-l); }
+  .adventure .adventure__icon--03 { width: var(--adv-s); }
+  .adventure .adventure__icon--05 { width: var(--adv-m); }
+  .adventure .adventure__icon--07 { width: var(--adv-s); }
+  .adventure .adventure__icon--09 { width: var(--adv-m); }
+  /* 右：02 中、04 小、06 大、08 中、10 小 */
+  .adventure .adventure__icon--02 { width: var(--adv-m); }
+  .adventure .adventure__icon--04 { width: var(--adv-s); }
+  .adventure .adventure__icon--06 { width: var(--adv-l); }
+  .adventure .adventure__icon--08 { width: var(--adv-m); }
+  .adventure .adventure__icon--10 { width: var(--adv-s); }
+}
+
+
+/* 一起共創區內文（不同領域，共同願景…）：字級放大 2px */
+.cta-section .cta-copy p {
+  font-size: clamp(16px, calc(1.05vw + 2px), 18px);
+}
+@media (max-width: 768px) {
+  .cta-section .cta-copy p {
+    font-size: 16px;
   }
 }

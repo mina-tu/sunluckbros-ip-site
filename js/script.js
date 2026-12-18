@@ -558,8 +558,18 @@ function initAdventureStoryboard() {
 
   const isDesktop = window.matchMedia("(min-width: 769px)").matches;
 
-  // 自動播放：每句完整顯示的秒數（進場 0.45 秒、退場 0.35 秒另計）
-  const ADVENTURE_HOLD = 0.7;
+  // 自動播放：文字進場 0.45 秒、物件換位 0.8 秒，停留 2.1 秒後退場；
+  // 最後一句（FINAL SCENE）配合太陽升起，多停一點
+  const ADVENTURE_HOLD = 2.1;
+  const ADVENTURE_FINAL_HOLD = 3.4;
+  const lastIndex = lines.length - 1;
+
+  // 太陽升起：最後一句出現時在 section 掛 is-sunrise，循環回第一句時拿掉
+  const setSunrise = (on) => section.classList.toggle("is-sunrise", on);
+  const addSunriseCues = (tl, i) => {
+    if (i === 0) tl.call(setSunrise, [false]);
+    if (i === lastIndex) tl.call(setSunrise, [true]);
+  };
 
   // 區塊進入畫面後自動播放並循環，不需捲動；離開畫面就暫停，下次進入從第一句開始
   const autoplay = (tl) => {
@@ -567,7 +577,11 @@ function initAdventureStoryboard() {
       trigger: section,
       start: "top 60%",
       end: "bottom 40%",
-      onToggle: (self) => (self.isActive ? tl.restart() : tl.pause())
+      onToggle: (self) => {
+        // 重新播放時 restart 會略過第 0 秒的 callback，太陽在這裡先收回
+        section.classList.remove("is-sunrise");
+        self.isActive ? tl.restart() : tl.pause();
+      }
     });
   };
 
@@ -579,177 +593,64 @@ function initAdventureStoryboard() {
   });
 
   if (isDesktop) {
-    const leftPhases = [
-      [
-        { x: -20,  y: -250, rotate: -18, scale: 1.00, opacity: 1.00 },
-        { x: 70,   y: 130,  rotate: 10,  scale: 0.90, opacity: 0.95 },
-        { x: -120, y: 320,  rotate: -10, scale: 0.86, opacity: 0.00 },
-        { x: 30,   y: 520,  rotate: 12,  scale: 0.90, opacity: 0.00 },
-        { x: -40,  y: 730,  rotate: -8,  scale: 0.95, opacity: 0.00 }
-      ],
-      [
-        { x: -70,  y: -360, rotate: -20, scale: 0.95, opacity: 0.40 },
-        { x: 10,   y: -40,  rotate: 14,  scale: 1.00, opacity: 1.00 },
-        { x: -80,  y: 250,  rotate: -6,  scale: 0.92, opacity: 0.95 },
-        { x: 30,   y: 500,  rotate: 8,   scale: 0.88, opacity: 0.00 },
-        { x: -30,  y: 760,  rotate: -8,  scale: 0.90, opacity: 0.00 }
-      ],
-      [
-        { x: -120, y: -460, rotate: -18, scale: 0.88, opacity: 0.00 },
-        { x: 10,   y: -180, rotate: 12,  scale: 0.92, opacity: 0.45 },
-        { x: -30,  y: 60,   rotate: -8,  scale: 1.00, opacity: 1.00 },
-        { x: 50,   y: 350,  rotate: 12,  scale: 0.90, opacity: 0.95 },
-        { x: -40,  y: 620,  rotate: -8,  scale: 0.84, opacity: 0.00 }
-      ],
-      [
-        { x: -120, y: -560, rotate: -16, scale: 0.86, opacity: 0.00 },
-        { x: 20,   y: -320, rotate: 8,   scale: 0.88, opacity: 0.00 },
-        { x: -40,  y: -60,  rotate: -8,  scale: 0.92, opacity: 0.40 },
-        { x: 30,   y: 140,  rotate: 10,  scale: 1.00, opacity: 1.00 },
-        { x: -20,  y: 430,  rotate: -10, scale: 0.92, opacity: 0.95 }
-      ],
-      [
-        { x: -140, y: -700, rotate: -14, scale: 0.84, opacity: 0.00 },
-        { x: 0,    y: -420, rotate: 8,   scale: 0.86, opacity: 0.00 },
-        { x: -50,  y: -180, rotate: -8,  scale: 0.88, opacity: 0.00 },
-        { x: 20,   y: 60,   rotate: 8,   scale: 0.90, opacity: 0.45 },
-        { x: -10,  y: 220,  rotate: -8,  scale: 1.00, opacity: 1.00 }
-      ]
+    // 輸送帶式排列：每一側同時只露出兩個物件（上、下兩個固定槽位），
+    // 每換一句，整排往上推一格：下面的升到上面、上面的往上淡出、新的從下方浮入。
+    // 槽位用 viewport 高度的比例計算，物件大小由 CSS 的大／中／小決定，所以不會互相重疊。
+    //   slot 0 = 上方（顯示）  slot 1 = 下方（顯示）
+    //   slot 2、3 = 在下方等待（隱藏）  slot 4 = 剛從上方離開（隱藏）
+    const SLOT_COUNT = 5;
+    const sides = [
+      {
+        icons: leftIcons,
+        dir: 1,
+        // 左右兩側槽位高度刻意錯開，畫面比較不呆板
+        slots: [
+          { y: -0.22, inset: 0,  rotate: -8, scale: 1,    opacity: 1 },
+          { y: 0.16,  inset: 48, rotate: 6,  scale: 1,    opacity: 1 },
+          { y: 0.62,  inset: 24, rotate: 10, scale: 0.85, opacity: 0 },
+          { y: 0.62,  inset: 24, rotate: 10, scale: 0.85, opacity: 0 },
+          { y: -0.62, inset: 24, rotate: -12, scale: 0.85, opacity: 0 }
+        ]
+      },
+      {
+        icons: rightIcons,
+        dir: -1,
+        slots: [
+          { y: -0.23, inset: 40, rotate: 8,  scale: 1,    opacity: 1 },
+          { y: 0.11,  inset: 0,  rotate: -6, scale: 1,    opacity: 1 },
+          { y: 0.62,  inset: 24, rotate: -10, scale: 0.85, opacity: 0 },
+          { y: 0.62,  inset: 24, rotate: -10, scale: 0.85, opacity: 0 },
+          { y: -0.62, inset: 24, rotate: 12, scale: 0.85, opacity: 0 }
+        ]
+      }
     ];
 
-    const rightPhases = [
-      [
-        { x: 40,  y: 180,  rotate: 16,  scale: 1.00, opacity: 1.00 },
-        { x: -40, y: -220, rotate: -10, scale: 0.00, opacity: 0.00 },
-        { x: 60,  y: 420,  rotate: 10,  scale: 0.00, opacity: 0.00 },
-        { x: -20, y: 620,  rotate: -8,  scale: 0.00, opacity: 0.00 },
-        { x: 20,  y: -420, rotate: 8,   scale: 0.00, opacity: 0.00 }
-      ],
-      [
-        { x: 80,  y: 320,  rotate: 18,  scale: 0.92, opacity: 0.50 },
-        { x: -10, y: -80,  rotate: -10, scale: 1.00, opacity: 1.00 },
-        { x: 60,  y: 300,  rotate: 8,   scale: 0.92, opacity: 0.95 },
-        { x: -20, y: 610,  rotate: -8,  scale: 0.00, opacity: 0.00 },
-        { x: 20,  y: -500, rotate: 8,   scale: 0.00, opacity: 0.00 }
-      ],
-      [
-        { x: 80,  y: 500,  rotate: 18,  scale: 0.84, opacity: 0.00 },
-        { x: -20, y: -210, rotate: -10, scale: 0.92, opacity: 0.45 },
-        { x: 30,  y: 80,   rotate: 10,  scale: 1.00, opacity: 1.00 },
-        { x: -20, y: 400,  rotate: -8,  scale: 0.92, opacity: 0.95 },
-        { x: 20,  y: -560, rotate: 8,   scale: 0.00, opacity: 0.00 }
-      ],
-      [
-        { x: 90,  y: 620,  rotate: 16,  scale: 0.00, opacity: 0.00 },
-        { x: -30, y: -360, rotate: -10, scale: 0.00, opacity: 0.00 },
-        { x: 30,  y: -80,  rotate: 8,   scale: 0.90, opacity: 0.45 },
-        { x: -10, y: 140,  rotate: -8,  scale: 1.00, opacity: 1.00 },
-        { x: 40,  y: -220, rotate: 10,  scale: 0.92, opacity: 0.95 }
-      ],
-      [
-        { x: 100, y: 720,  rotate: 16,  scale: 0.00, opacity: 0.00 },
-        { x: -40, y: -520, rotate: -12, scale: 0.00, opacity: 0.00 },
-        { x: 20,  y: -220, rotate: 8,   scale: 0.00, opacity: 0.00 },
-        { x: -20, y: 0,    rotate: -8,  scale: 0.92, opacity: 0.45 },
-        { x: 10,  y: 180,  rotate: 10,  scale: 1.00, opacity: 1.00 }
-      ]
-    ];
-
-    // 每張 icon 的個別位置微調（單位：px）。
-    // 你之後只要改這裡，就能分別調整 01~10 的位置，不必逐段改 phase。
-    const adventureIconOffsets = {
-      "01": { x: -150, y:-20 },
-      "02": { x: 30, y: -10 },
-      "03": { x: -20, y: 120 },
-      "04": { x: 250, y: -50 },
-      "05": { x: -250, y: 150 },
-      "06": { x:300, y: -650 },
-      "07": { x: -400, y: -720 },
-      "08": { x: 180, y: -100 },
-      "09": { x: 90, y: -90 },
-      "10": { x: -100, y: 10 }
-    };
-
-    // 每張 icon 的尺寸倍率（以 phase 裡的 scale 為基礎再乘上此倍率）
-    const adventureIconScaleMultiplier = {
-      "01": 1,
-      "02": 0.9,
-      "03": 2.3,
-      "04": 1,
-      "05": 1,
-      "06": 1,
-      "07": 0.5,
-      "08": 0.6,
-      "09": 0.9,
-      "10": 1.4
-    };
-
-    const getOffsetScale = () => {
-      const width = window.innerWidth;
-      if (width >= 1600) return 1;
-      if (width >= 1300) return 0.9;
-      if (width >= 1100) return 0.78;
-      return 0.62; // 769~1099
-    };
-
-    const getIconKey = (icon) => {
-      const nameClass = Array.from(icon.classList).find((cls) => cls.startsWith("adventure__icon--"));
-      if (!nameClass) return null;
-      return nameClass.replace("adventure__icon--", "");
-    };
-
-    const getIconOffset = (icon) => {
-      const key = getIconKey(icon);
-      if (!key) return { x: 0, y: 0 };
-      const base = adventureIconOffsets[key] || { x: 0, y: 0 };
-      const ratio = getOffsetScale();
+    // 物件中心離螢幕邊緣的距離：至少半個物件寬＋邊距，不會被裁切
+    const EDGE_GAP = 24;
+    const slotState = (icon, side, slotIndex) => {
+      const slot = side.slots[slotIndex];
+      const rail = icon.parentElement;
       return {
-        x: Math.round(base.x * ratio),
-        y: Math.round(base.y * ratio)
+        x: () => side.dir * (icon.offsetWidth / 2 - rail.offsetWidth / 2 + EDGE_GAP + slot.inset),
+        y: () => slot.y * window.innerHeight,
+        rotation: slot.rotate,
+        scale: slot.scale,
+        opacity: slot.opacity
       };
     };
+    const slotFor = (k, sceneIndex) => ((k - sceneIndex) % SLOT_COUNT + SLOT_COUNT) % SLOT_COUNT;
 
-    const getIconScaleMultiplier = (icon) => {
-      const key = getIconKey(icon);
-      if (!key) return 1;
-      return adventureIconScaleMultiplier[key] ?? 1;
-    };
-
-    leftIcons.forEach((icon, idx) => {
-      const state = leftPhases[0][idx];
-      if (!state) return;
-      const offset = getIconOffset(icon);
-      const scaleMultiplier = getIconScaleMultiplier(icon);
-      gsap.set(icon, {
-        xPercent: -50,
-        yPercent: -50,
-        x: state.x + offset.x,
-        y: state.y + offset.y,
-        rotation: state.rotate,
-        scale: state.scale * scaleMultiplier,
-        opacity: state.opacity
-      });
-    });
-
-    rightIcons.forEach((icon, idx) => {
-      const state = rightPhases[0][idx];
-      if (!state) return;
-      const offset = getIconOffset(icon);
-      const scaleMultiplier = getIconScaleMultiplier(icon);
-      gsap.set(icon, {
-        xPercent: -50,
-        yPercent: -50,
-        x: state.x + offset.x,
-        y: state.y + offset.y,
-        rotation: state.rotate,
-        scale: state.scale * scaleMultiplier,
-        opacity: state.opacity
+    sides.forEach((side) => {
+      side.icons.forEach((icon, k) => {
+        gsap.set(icon, { xPercent: -50, yPercent: -50, ...slotState(icon, side, slotFor(k, 0)) });
       });
     });
 
     const tl = gsap.timeline({ paused: true, repeat: -1 });
 
     lines.forEach((line, i) => {
+      addSunriseCues(tl, i);
+
       // 文字：整句進場
       tl.to(line, {
         opacity: 1,
@@ -758,41 +659,26 @@ function initAdventureStoryboard() {
         ease: "none"
       });
 
-      // icon 換位（逐個 icon 設定，避免 vars 傳入陣列）
-      leftIcons.forEach((icon, idx) => {
-        const state = leftPhases[i][idx];
-        if (!state) return;
-        const offset = getIconOffset(icon);
-        const scaleMultiplier = getIconScaleMultiplier(icon);
-        tl.to(icon, {
-          x: state.x + offset.x,
-          y: state.y + offset.y,
-          rotation: state.rotate,
-          scale: state.scale * scaleMultiplier,
-          opacity: state.opacity,
-          duration: 0.45,
-          ease: "none"
-        }, "<");
-      });
-
-      rightIcons.forEach((icon, idx) => {
-        const state = rightPhases[i][idx];
-        if (!state) return;
-        const offset = getIconOffset(icon);
-        const scaleMultiplier = getIconScaleMultiplier(icon);
-        tl.to(icon, {
-          x: state.x + offset.x,
-          y: state.y + offset.y,
-          rotation: state.rotate,
-          scale: state.scale * scaleMultiplier,
-          opacity: state.opacity,
-          duration: 0.45,
-          ease: "none"
-        }, "<");
-      });
+      // 物件往上推一格（第一句維持初始位置）
+      if (i > 0) {
+        sides.forEach((side) => {
+          side.icons.forEach((icon, k) => {
+            const from = slotFor(k, i - 1);
+            const to = slotFor(k, i);
+            // 從最上面繞回最下面等待的那一格：隱藏狀態直接瞬移，不要飛過畫面
+            if (from === 0 && to === SLOT_COUNT - 1) {
+              tl.to(icon, { ...slotState(icon, side, to), duration: 0.8, ease: "sine.inOut" }, "<");
+            } else if (from === SLOT_COUNT - 1) {
+              tl.set(icon, slotState(icon, side, to), "<");
+            } else {
+              tl.to(icon, { ...slotState(icon, side, to), duration: 0.8, ease: "sine.inOut" }, "<");
+            }
+          });
+        });
+      }
 
       // 停留（秒）
-      tl.to({}, { duration: ADVENTURE_HOLD });
+      tl.to({}, { duration: i === lastIndex ? ADVENTURE_FINAL_HOLD : ADVENTURE_HOLD });
 
       // 退場（整句淡出往上；最後一句留到收尾）
       if (i !== lines.length - 1) {
@@ -805,13 +691,25 @@ function initAdventureStoryboard() {
       }
     });
 
-    // 最後一句也退場，循環回到第一句。
+    // 最後一句也退場，循環回到第一句；物件同時回到第一句的位置
     tl.to(lines[lines.length - 1], {
       opacity: 0,
       y: -26,
       duration: 0.35,
       ease: "none"
     });
+    sides.forEach((side) => {
+      side.icons.forEach((icon, k) => {
+        tl.to(icon, { ...slotState(icon, side, slotFor(k, 0)), duration: 0.35, ease: "sine.inOut" }, "<");
+      });
+    });
+
+    // 視窗大小改變：重新計算槽位（位置是依 viewport 與物件寬度算的）
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => tl.invalidate(), 200);
+    }, { passive: true });
 
     autoplay(tl);
   } else {
@@ -819,6 +717,8 @@ function initAdventureStoryboard() {
     const tl = gsap.timeline({ paused: true, repeat: -1 });
 
     lines.forEach((line, i) => {
+      addSunriseCues(tl, i);
+
       tl.to(line, {
         opacity: 1,
         y: 0,
@@ -826,7 +726,7 @@ function initAdventureStoryboard() {
         ease: "none"
       });
 
-      tl.to({}, { duration: ADVENTURE_HOLD });
+      tl.to({}, { duration: i === lastIndex ? ADVENTURE_FINAL_HOLD : ADVENTURE_HOLD });
 
       if (i !== lines.length - 1) {
         tl.to(line, {

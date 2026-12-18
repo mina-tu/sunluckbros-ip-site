@@ -498,22 +498,67 @@
 .pixel-scene__slide.is-active .pixel-scene__slide-inner > *:nth-child(2) { transition-delay: 0.08s; }
 .pixel-scene__slide.is-active .pixel-scene__slide-inner > *:nth-child(3) { transition-delay: 0.16s; }
 
-/* 三種文字統一：24px、粗體、置中（小螢幕等比縮到 17px） */
+/* 文字層級（與晴天精神／共創區同一套）：
+   大標＝英文大寫粗體 40px 上限；副標＝中文粗體約一半；內文＝較小、字重較輕、略淡 */
 .pixel-scene__label,
-.pixel-scene__headline,
-.pixel-scene__sub {
-  font-size: clamp(17px, 1.9vw, 24px);
-  font-weight: 700;
-  line-height: 1.7;
+.pixel-scene__en,
+.pixel-scene__zh,
+.pixel-scene__body p,
+.pixel-scene__closing {
   margin: 0;
+  color: #fff;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
 }
 .pixel-scene__label {
-  letter-spacing: 0.1em;
-  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
 }
-.pixel-scene__headline {
-  margin-bottom: 28px;
+.pixel-scene__en {
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.pixel-scene__zh {
+  margin-top: 4px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pixel-scene__body {
+  margin-top: 12px;
+}
+.pixel-scene__body p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+}
+.pixel-scene__closing {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 900;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: #ff5a00;
+}
+
+/* 子元素依序往上浮入（第 4、5 個也錯開一點） */
+.pixel-scene__slide.is-active .pixel-scene__slide-inner > *:nth-child(4) { transition-delay: 0.24s; }
+.pixel-scene__slide.is-active .pixel-scene__slide-inner > *:nth-child(5) { transition-delay: 0.32s; }
+
+/* 手機：文字變多，天空帶較窄，字再縮一階 */
+@media (max-width: 767px) {
+  .pixel-scene__copy { top: 4%; bottom: 36%; }
+  .pixel-scene__en { font-size: 24px; }
+  .pixel-scene__zh { font-size: 16px; }
+  .pixel-scene__body { margin-top: 8px; }
+  .pixel-scene__body p { font-size: 13px; line-height: 1.7; }
+  .pixel-scene__closing { font-size: 14px; margin-top: 8px; }
 }
 
 /* 背景向左移動「一張素材的顯示寬度」→ 循環點完全接合 */
@@ -559,4 +604,75 @@
   .pixel-scene__slide > * {
     transition: none;
   }
+}
+
+/* =========================
+   關於晴天兄弟：文字排版優化
+   - 段落之間有間距，不再擠成一整塊
+   - 編號與結尾句用像素字（同新款 header），當作這區的記號
+   - 光暈陰影改成貼字的淺陰影，字比較銳利
+========================= */
+.pixel-scene__label,
+.pixel-scene__en,
+.pixel-scene__zh,
+.pixel-scene__body p,
+.pixel-scene__closing {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.pixel-scene__label {
+  margin-bottom: 12px;
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #ffb444;
+  font-variant-numeric: tabular-nums;
+}
+.pixel-scene__label span {
+  color: rgba(255, 255, 255, 0.45);
+}
+.pixel-scene__en {
+  line-height: 1.1;
+}
+.pixel-scene__zh {
+  margin-top: 8px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  /* 寬字距會在最後一字後面多出空白，補回來才會真正置中 */
+  margin-right: -0.24em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pixel-scene__body {
+  margin-top: 24px;
+  max-width: 34em;
+}
+.pixel-scene__body p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.pixel-scene__body p + p {
+  margin-top: 12px;
+}
+.pixel-scene__closing {
+  margin-top: 24px;
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ff8a1f;
+}
+
+@media (max-width: 767px) {
+  .pixel-scene__label { margin-bottom: 8px; font-size: 11px; }
+  .pixel-scene__en { font-size: 24px; }
+  .pixel-scene__zh { margin-top: 4px; font-size: 15px; letter-spacing: 0.2em; margin-right: -0.2em; }
+  .pixel-scene__body { margin-top: 16px; }
+  .pixel-scene__body p { font-size: 14px; line-height: 1.7; letter-spacing: 0.02em; }
+  .pixel-scene__body p + p { margin-top: 8px; }
+  .pixel-scene__closing { margin-top: 16px; font-size: 12px; }
 }

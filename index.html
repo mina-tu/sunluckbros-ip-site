@@ -18,9 +18,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261216-bybit7" />
-  <link rel="stylesheet" href="css/hero.css?v=20261012-road" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-ctacopy" />
+  <link rel="stylesheet" href="css/hero.css?v=20261218-abouttype" />
   <link rel="stylesheet" href="css/home-music.css?v=20261120-audio4" />
+  <link rel="stylesheet" href="css/header-arcade.css?v=20261218-mobile" />
+  <!-- Header 版本切換：預設新款 arcade；網址加 ?header=classic 可切回原本版本（會記住） -->
+  <script>
+    (function () {
+      var mode = 'arcade';
+      try {
+        var q = new URLSearchParams(location.search).get('header');
+        if (q === 'classic' || q === 'arcade') localStorage.setItem('slbHeader', q);
+        mode = localStorage.getItem('slbHeader') || mode;
+      } catch (e) {}
+      if (mode === 'arcade') document.documentElement.classList.add('hdr-arcade');
+    })();
+  </script>
 </head>
 
 <body>
@@ -52,6 +65,59 @@
         </div>
       </div>
     </nav>
+
+    <!-- ===== 新款 Arcade Header（遊戲開場風格）；原本的 .navbar 保留在上面 ===== -->
+    <div class="ah">
+      <div class="ah__frame">
+        <div class="ah__rim">
+          <div class="ah__panel">
+            <a class="ah__logo" href="#hero" aria-label="SLBROS 晴天兄弟 回到首頁">
+              <svg class="ah__sun" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="#ffc23d" d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2z" />
+                <path class="rays-d" fill="#ff8a1f" d="M3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2z" />
+                <path fill="#ffc23d" d="M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z" />
+                <path fill="#ff8a1f" d="M5 10h1v1h4v-1h1v1h-1v1H6v-1H5z" />
+                <path fill="#fff0b8" d="M6 5h2v1H6zM5 6h1v1H5z" />
+                <path fill="#14091c" d="M4 7h8v1h-1v1H9V8H7v1H5V8H4z" />
+                <path fill="#14091c" d="M7 10h2v1H7z" />
+              </svg>
+              <span class="ah__word">SLBROS</span>
+            </a>
+
+            <nav class="ah__nav" aria-label="主選單">
+              <ul>
+                <li style="--i:0"><a href="#about">晴天兄弟</a></li>
+                <li style="--i:1"><a href="#stake">Web3</a></li>
+                <li style="--i:2"><a href="#poker">撲克</a></li>
+                <li style="--i:3"><a href="#bybit">交易所</a></li>
+                <li style="--i:4"><a href="agents.html">成為代理</a></li>
+                <li style="--i:5"><a href="contact.html">商務合作</a></li>
+              </ul>
+            </nav>
+
+            <div class="ah__actions">
+              <button class="ah__sound" type="button" data-music-toggle data-state="playing" aria-pressed="true" aria-label="關閉音樂" title="關閉音樂">
+                <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor">
+                  <path d="M2 9h4V7h2V5h3v14H8v-2H6v-2H2z" />
+                  <path class="speaker-waves" d="M14 8h2v2h2v4h-2v2h-2v-3h2v-2h-2zM18 4h2v3h2v10h-2v3h-2v-4h2V8h-2z" />
+                  <path class="speaker-muted" d="M14 8h2v2h2V8h2v2h-2v4h2v2h-2v-2h-2v2h-2v-2h2v-4h-2z" />
+                </svg>
+              </button>
+              <!-- ARCADE：之後換成遊戲連結（改 href 即可） -->
+              <a class="ah__start" href="#adventure" aria-label="ARCADE 遊戲">
+                <svg class="ah__start-pad" viewBox="0 0 16 10" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor">
+                  <path d="M3 0h10v1h1v1h1v2h1v5h-1v1h-3V9h-1V8H5v1H4v1H1V9H0V4h1V2h1V1h1z" />
+                  <path fill="#ffc23d" d="M4 3h1v1h1v1H5v1H4V5H3V4h1zM11 3h1v1h-1zM12 4h1v1h-1z" />
+                </svg>
+                <span>ARCADE</span>
+                <span class="ah__start-arrow" aria-hidden="true"></span>
+              </a>
+              <button class="ah__burger" type="button" aria-label="開啟選單" aria-controls="menu" aria-expanded="false"><i><b></b></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <section class="homeFv" id="hero" aria-label="Hero">
@@ -112,16 +178,16 @@
         <div class="sticker" style="--r:5deg;  --d:4.4s; --delay:.75s; --w:clamp(110px, calc(13vw + 97px), 377px);" data-href="https://stakeasia.tw/" role="button" aria-label="前往 Stake Asia"><span class="stickerInner"><img src="image/sticker-slot-machine.webp" alt="" width="361" height="361" /></span></div>
       </div>
       <div class="stickerLag" data-lag="1.5" style="left:34%; top:70%;">
-        <div class="sticker" style="--r:4deg;  --d:3.9s; --delay:.3s; --w:clamp(95px, 10vw, 200px);" data-target="#stake" role="button" aria-label="前往 Stake 官方合作夥伴區塊"><span class="stickerInner"><img src="image/sticker-joystick.webp" alt="" width="272" height="272" /></span></div>
+        <div class="sticker" style="--r:4deg;  --d:3.9s; --delay:.3s; --w:clamp(95px, 10vw, 200px);" data-target="#stake" role="button" aria-label="前往 STAKE 晴天娛樂特區"><span class="stickerInner"><img src="image/sticker-joystick.webp" alt="" width="272" height="272" /></span></div>
       </div>
       <div class="stickerLag" data-lag="1.1" style="left:43%; top:56%;">
         <div class="sticker" style="--r:-5deg; --d:4.8s; --delay:.2s; --w:clamp(140px, 15vw, 300px);" data-target="#poker" role="button" aria-label="前往 POKER 區塊"><span class="stickerInner"><img src="image/sticker-poker.webp" alt="" width="355" height="355" /></span></div>
       </div>
       <div class="stickerLag" data-lag="1.6" style="left:57%; top:73%;">
-        <div class="sticker" style="--r:-4deg; --d:4.1s; --delay:.55s; --w:clamp(115px, 12vw, 240px);" data-target="#stake" role="button" aria-label="前往 Stake 官方合作夥伴區塊"><span class="stickerInner"><img src="image/sticker-web3.webp" alt="" width="287" height="287" /></span></div>
+        <div class="sticker" style="--r:-4deg; --d:4.1s; --delay:.55s; --w:clamp(115px, 12vw, 240px);" data-target="#stake" role="button" aria-label="前往 STAKE 晴天娛樂特區"><span class="stickerInner"><img src="image/sticker-web3.webp" alt="" width="287" height="287" /></span></div>
       </div>
       <div class="stickerLag" data-lag="0.9" style="left:65%; top:58%;">
-        <div class="sticker" style="--r:6deg;  --d:4.2s; --delay:.9s; --w:clamp(60px, 6.5vw, 130px);" data-target="#stake" role="button" aria-label="前往 Stake 官方合作夥伴區塊"><span class="stickerInner"><img src="image/sticker-coin.webp" alt="" width="200" height="200" /></span></div>
+        <div class="sticker" style="--r:6deg;  --d:4.2s; --delay:.9s; --w:clamp(60px, 6.5vw, 130px);" data-target="#stake" role="button" aria-label="前往 STAKE 晴天娛樂特區"><span class="stickerInner"><img src="image/sticker-coin.webp" alt="" width="200" height="200" /></span></div>
       </div>
       <div class="stickerLag" data-lag="1.2" style="left:69%; top:54%;">
         <div class="sticker" style="--r:8deg;  --d:3.6s; --delay:.45s; --w:clamp(120px, calc(16vw + 97px), 437px);" data-href="agents.html" role="button" aria-label="前往成為代理"><span class="stickerInner"><img src="image/sticker-gameboy.webp" alt="" width="498" height="498" /></span></div>
@@ -186,24 +252,81 @@
       <div class="pixel-scene__runner pixel-scene__runner--a" aria-hidden="true"></div>
       <div class="pixel-scene__runner pixel-scene__runner--b" aria-hidden="true"></div>
 
-      <!-- 滾動時依序浮現的三段文字 -->
+      <!-- 進入畫面後自動輪播的六段文字：英文大寫粗體為主、中文細字寬字距為輔；停留時間依字數由 js/pixel-scene.js 計算 -->
       <div class="pixel-scene__copy">
-        <div class="pixel-scene__slide">
+        <div class="pixel-scene__slide is-active">
           <div class="pixel-scene__slide-inner">
-            <p class="pixel-scene__label">/ 關於晴天兄弟</p>
-            <p class="pixel-scene__headline">我們是「晴天兄弟 Sunluckbros」<br>兩個熱愛冒險與挑戰的創作者</p>
-            <p class="pixel-scene__sub">旅行、拍攝、任務挑戰，是我們的日常<br>而娛樂與遊戲則是我們與世界互動的方式</p>
+            <p class="pixel-scene__label">01<span> / 06</span></p>
+            <h3 class="pixel-scene__en">THE BEGINNING</h3>
+            <p class="pixel-scene__zh">始於好奇</p>
+            <div class="pixel-scene__body">
+              <p>我們是晴天兄弟 SunLuckBros</p>
+              <p>兩個對世界充滿好奇、<br>不甘於一成不變的冒險玩家</p>
+              <p>比起走別人走過的路，<br>我們更想探索屬於自己的世界</p>
+            </div>
           </div>
         </div>
         <div class="pixel-scene__slide">
           <div class="pixel-scene__slide-inner">
-            <p class="pixel-scene__headline">在 Web3 與數位娛樂的世界裡</p>
-            <p class="pixel-scene__sub">我們透過 Stake 等加密娛樂平台<br>體驗各種遊戲與挑戰<br>從輪盤、21 點到 slots、德州撲克與電競對戰</p>
+            <p class="pixel-scene__label">02<span> / 06</span></p>
+            <h3 class="pixel-scene__en">THE ADVENTURE</h3>
+            <p class="pixel-scene__zh">探索無界</p>
+            <div class="pixel-scene__body">
+              <p>從不同城市到不同文化，<br>從日常生活到未知的挑戰</p>
+              <p>旅行、創作、遊戲、冒險，<br>我們用自己的方式體驗世界，<br>也透過我們的視角，<br>與大家一起看見世界的不同面貌</p>
+            </div>
           </div>
         </div>
         <div class="pixel-scene__slide">
           <div class="pixel-scene__slide-inner">
-            <p class="pixel-scene__headline">我們相信，冒險精神是品牌的核心<br>每一次挑戰，都是對自我的超越</p>
+            <p class="pixel-scene__label">03<span> / 06</span></p>
+            <h3 class="pixel-scene__en">BEYOND REALITY</h3>
+            <p class="pixel-scene__zh">超越所見</p>
+            <div class="pixel-scene__body">
+              <p>我們的冒險，不只存在於現實世界</p>
+              <p>從遊戲娛樂、體育競技、德州撲克，<br>到動漫卡牌收藏、加密資產與 Web3</p>
+              <p>我們不為熱愛設限，<br>持續探索不同領域的無限可能</p>
+            </div>
+          </div>
+        </div>
+        <div class="pixel-scene__slide">
+          <div class="pixel-scene__slide-inner">
+            <p class="pixel-scene__label">04<span> / 06</span></p>
+            <h3 class="pixel-scene__en">BUILDING OUR UNIVERSE</h3>
+            <p class="pixel-scene__zh">晴天宇宙</p>
+            <div class="pixel-scene__body">
+              <p>晴天不只是一個品牌，<br>也不只是一個內容創作頻道</p>
+              <p>從兩個人的冒險，到一群人的熱愛</p>
+              <p>我們正在打造一個融合娛樂、科技、<br>文化、生活與社群的多元品牌生態</p>
+              <p>讓不同領域在這裡交會，<br>讓更多可能在這裡發生</p>
+            </div>
+          </div>
+        </div>
+        <div class="pixel-scene__slide">
+          <div class="pixel-scene__slide-inner">
+            <p class="pixel-scene__label">05<span> / 06</span></p>
+            <h3 class="pixel-scene__en">NOT NPCs.</h3>
+            <p class="pixel-scene__zh">拒絕定義</p>
+            <div class="pixel-scene__body">
+              <p>我們相信，人生沒有固定的劇本，<br>也沒有唯一的通關攻略</p>
+              <p>保持好奇，勇於探索</p>
+              <p>不被框架限制，不被他人定義</p>
+              <p>不走別人設定好的路，<br>成為自己故事裡的主角</p>
+            </div>
+          </div>
+        </div>
+        <div class="pixel-scene__slide">
+          <div class="pixel-scene__slide-inner">
+            <p class="pixel-scene__label">06<span> / 06</span></p>
+            <h3 class="pixel-scene__en">THE ADVENTURE CONTINUES</h3>
+            <p class="pixel-scene__zh">未完待續</p>
+            <div class="pixel-scene__body">
+              <p>從兩個人的旅程，<br>到無數志同道合的靈魂相遇</p>
+              <p>我們或許來自不同的地方，<br>擁有不同的故事與熱愛，<br>卻同樣對這個世界充滿好奇</p>
+              <p>晴天宇宙不只屬於我們，<br>也屬於每一位不甘於平凡的你</p>
+              <p>未來的故事，讓我們一起創造</p>
+            </div>
+            <p class="pixel-scene__closing">WELCOME TO THE SUNLUCKVERSE.</p>
           </div>
         </div>
       </div>
@@ -224,8 +347,14 @@
 
     <div class="motion__inner">
       <header class="motion__head">
-        <h2 class="motion__title">晴天精神，與你一起探索世界</h2>
-        <p class="motion__desc">看懂世界、做好決策、尊重風險、保持樂觀。跟著晴天兄弟 Sunluck Bros，探索金錢、機會與生活中的選擇</p>
+        <h2 class="motion__title">
+          <span class="motion__title-en">THE SUNLUCK MINDSET.</span>
+          <span class="motion__title-zh">心有晴天，所行皆是風景</span>
+        </h2>
+        <div class="motion__desc">
+          <p>以好奇探索世界，以理性面對選擇，<br>以樂觀迎接未知，以行動創造可能</p>
+          <p>願每一個勇敢探索的你，都能找到屬於自己的晴天</p>
+        </div>
       </header>
     </div>
 
@@ -280,9 +409,9 @@
       <div class="stake-container">
         <div class="stake-head">
           <div class="stake-head-left">
-            <h2 class="stake-title">Stake<br class="mobile-br"> 官方合作夥伴</h2>
+            <h2 class="stake-title">STAKE<br class="mobile-br"> 晴天娛樂特區</h2>
             <p class="stake-desc">
-              精選全球 Web3 娛樂平台，結合加密資產、Casino 與 Sportsbook，帶來多元且流暢的線上娛樂體驗
+              不只一種遊戲，不只一種體驗
             </p>
           </div>
 
@@ -308,7 +437,7 @@
               <p class="web3-showcase__tag">stake</p>
               <div class="web3-showcase__card">
                 <h3 class="web3-showcase__title">原創遊戲與多元 Casino，一站探索</h3>
-                <p class="web3-showcase__text">Stake 加密貨幣娛樂平台以 Stake Originals 原創遊戲為特色，包含 Crash、Dice、Limbo 等玩法，並提供老虎機與真人娛樂，讓你從不同遊戲類型認識平台內容</p>
+                <p class="web3-showcase__text">從 Stake Originals 原創遊戲、Crash、Dice、Limbo，到 Casino 與 Sportsbook，探索不同遊戲類型、平台特色與娛樂模式</p>
                 <a href="https://stake.com/zh?offer=slbroseo&amp;tab=register&amp;modal=auth&amp;c=slbroseo" class="web3-showcase__cta" target="_blank" rel="noopener noreferrer sponsored">
                   <span>立即體驗</span>
                 </a>
@@ -428,39 +557,64 @@
     <div class="adventure__marquee adventure__marquee--top js-marquee-component" aria-hidden="true"
       data-marquee-text="SLBROS" data-marquee-groups="2" data-marquee-repeat="6" data-marquee-separator="✦"></div>
 
+    <div class="adventure__sunrise" aria-hidden="true"></div>
+
     <div class="adventure__inner">
       <div class="adventure__rail adventure__rail--left">
-        <img src="./image/Adventure Content-icon-01.webp" alt="" class="adventure__icon adventure__icon--01" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-03.webp" alt="" class="adventure__icon adventure__icon--03" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-05.webp" alt="" class="adventure__icon adventure__icon--05" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-07.webp" alt="" class="adventure__icon adventure__icon--07" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-09.webp" alt="" class="adventure__icon adventure__icon--09" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/01-suitcase.webp" alt="" class="adventure__icon adventure__icon--01" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/03-paper-plane.webp" alt="" class="adventure__icon adventure__icon--03" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/05-sunglasses.webp" alt="" class="adventure__icon adventure__icon--05" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/07-sun-coin.webp" alt="" class="adventure__icon adventure__icon--07" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/09-orbit-rings.webp" alt="" class="adventure__icon adventure__icon--09" loading="lazy" decoding="async" />
       </div>
 
+      <!-- 純英文分鏡：每句停留約 2–3 秒自動淡入淡出，最後一句配合太陽升起（js/script.js initAdventureStoryboard） -->
       <div class="adventure__content">
         <div class="adventure__line-wrap">
-          <div class="adventure__line">走進晴天宇宙，開啟屬於你的冒險日常</div>
+          <div class="adventure__line">
+            <span class="adventure__scene">SCENE 01</span>
+            <span class="adventure__phrase">STAY CURIOUS.</span>
+          </div>
         </div>
         <div class="adventure__line-wrap">
-          <div class="adventure__line adventure__line--small">從城市漫遊到戶外探索，發現不同的生活風景</div>
+          <div class="adventure__line">
+            <span class="adventure__scene">SCENE 02</span>
+            <span class="adventure__phrase">EXPLORE BEYOND.</span>
+          </div>
         </div>
         <div class="adventure__line-wrap">
-          <div class="adventure__line">每一段旅程，都是一種風格的延伸</div>
+          <div class="adventure__line">
+            <span class="adventure__scene">SCENE 03</span>
+            <span class="adventure__phrase">LIVE UNDEFINED.</span>
+          </div>
         </div>
         <div class="adventure__line-wrap">
-          <div class="adventure__line">透過影像與故事，感受世界的更多可能</div>
+          <div class="adventure__line">
+            <span class="adventure__scene">SCENE 04</span>
+            <span class="adventure__phrase">CREATE YOUR WORLD.</span>
+          </div>
         </div>
         <div class="adventure__line-wrap">
-          <div class="adventure__line">在晴天兄弟，找到你的冒險靈感</div>
+          <div class="adventure__line adventure__line--sun">
+            <span class="adventure__scene">SCENE 05</span>
+            <span class="adventure__phrase">POWERED BY SUN.</span>
+            <span class="adventure__phrase">DRIVEN BY LUCK.</span>
+          </div>
+        </div>
+        <div class="adventure__line-wrap">
+          <div class="adventure__line adventure__line--final">
+            <span class="adventure__scene">FINAL SCENE</span>
+            <span class="adventure__phrase">See you on the sunny side.</span>
+          </div>
         </div>
       </div>
 
       <div class="adventure__rail adventure__rail--right">
-        <img src="./image/Adventure Content-icon-02.webp" alt="" class="adventure__icon adventure__icon--02" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-04.webp" alt="" class="adventure__icon adventure__icon--04" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-06.webp" alt="" class="adventure__icon adventure__icon--06" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-08.webp" alt="" class="adventure__icon adventure__icon--08" loading="lazy" decoding="async" />
-        <img src="./image/Adventure Content-icon-10.webp" alt="" class="adventure__icon adventure__icon--10" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/02-payment-card.webp" alt="" class="adventure__icon adventure__icon--02" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/04-token-ring.webp" alt="" class="adventure__icon adventure__icon--04" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/06-rocket.webp" alt="" class="adventure__icon adventure__icon--06" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/08-cards-and-dice.webp" alt="" class="adventure__icon adventure__icon--08" loading="lazy" decoding="async" />
+        <img src="./image/adventure-voxel-review/10-smile-badge.webp" alt="" class="adventure__icon adventure__icon--10" loading="lazy" decoding="async" />
       </div>
     </div>
 
@@ -474,10 +628,7 @@
     <div class="stake-container">
       <div class="stake-head">
         <div class="stake-head-left">
-          <h2 class="stake-title" id="bybit-title">Bybit<br class="mobile-br"> 加密貨幣交易所</h2>
-          <p class="stake-desc">
-            從現貨買賣到合約、跟單交易，一個帳戶認識加密資產交易的主要玩法
-          </p>
+          <h2 class="stake-title" id="bybit-title">BYBIT<br class="mobile-br"> 晴天加密交易站</h2>
         </div>
       </div>
 
@@ -493,10 +644,9 @@
           <div class="web3-showcase__panel is-active">
             <p class="web3-showcase__tag">BYBIT</p>
             <div class="web3-showcase__card">
-              <h3 class="web3-showcase__title">現貨、合約與跟單交易，一個帳戶開始</h3>
-              <p class="web3-showcase__text">Bybit 是全球主要的加密貨幣交易所之一，提供現貨、永續合約、跟單交易與 Earn 理財等功能。新手可以先從現貨買賣熟悉操作，再依自己的風險承受度，逐步認識合約與其他進階工具</p>
-              <p class="web3-showcase__note">Bybit 為境外平台，尚未於金管會完成虛擬資產服務商登記。加密資產價格波動大，合約交易可能損失全部本金，請自行評估風險</p>
-              <a href="https://www.bybit.com/zh-TW/sign-up?affiliate_id=146932&amp;group_id=2187831&amp;group_type=1&amp;ref_code=SUNLUCKPOKER" class="web3-showcase__cta" target="_blank" rel="noopener noreferrer sponsored">
+              <h3 class="web3-showcase__title">掌握市場脈動，開拓更多可能</h3>
+              <p class="web3-showcase__text">從現貨買賣、永續合約、跟單交易到 Earn 理財，一站探索加密資產的多元交易方式。無論是初入市場的新手，還是經驗豐富的交易玩家，都能找到適合自己的交易模式</p>
+              <a href="https://partner.bybit.com/b/SLBROS" class="web3-showcase__cta" target="_blank" rel="noopener noreferrer sponsored">
                 <span>前往 Bybit</span>
               </a>
             </div>
@@ -508,16 +658,18 @@
 
   <section class="cta-section" id="cta">
     <div class="cta-wrapper">
-      <h2 class="cta-title">一起參與晴天宇宙</h2>
+      <h2 class="cta-title">
+        <span class="cta-title__en">CREATE BEYOND LIMITS.</span>
+        <span class="cta-title__zh">共創無界</span>
+      </h2>
 
       <div class="cta-copy">
-        <p>在 Web3 的變動世界中</p>
-        <p>我們持續與優秀的品牌、平台與創作者共同前行</p>
+        <p>不同領域，共同願景</p>
       </div>
 
       <div class="cta-copy cta-copy--second">
-        <p>如果你也認同晴天精神</p>
-        <p>歡迎與我們建立長期合作關係</p>
+        <p>我們期待與具有創新精神的玩家、品牌、平台及創作者建立合作</p>
+        <p>讓不同的力量，成就更大的世界</p>
       </div>
 
       <div class="cta-actions">
@@ -533,10 +685,12 @@
       <div class="footer-content">
         <div class="footer-brand">
           <h2 class="footer-logo">SLBROS</h2>
-          <p class="footer-desc">
-            我們重新定義「冒險」的樣貌，<br>
-            讓每個人都能找到屬於自己的生活風格
-          </p>
+          <div class="footer-desc">
+            <p>世界是一張開放地圖</p>
+            <p>而你，也是這場冒險的玩家</p>
+            <p>下一段旅程，等你一起解鎖</p>
+            <p class="footer-desc__sunny">See you on the sunny side.</p>
+          </div>
         </div>
 
         <div class="footer-links-wrap">
@@ -583,7 +737,7 @@
     <img class="custom-cursor__pointer" src="image/custom-pointer.webp" alt="" width="96" height="96" />
   </div>
 
-  <script defer src="js/script.js?v=20261014-shared-header"></script>
+  <script defer src="js/script.js?v=20261218-voxel-slots4"></script>
   <script defer src="js/hero.js"></script>
 
   <!-- 關於晴天兄弟：依訪客當地時間切換城市天空 -->
@@ -684,8 +838,9 @@
       });
     })();
   </script>
-  <script defer src="js/pixel-scene.js"></script>
-  <script defer src="js/home-music.js?v=20261120-audio4"></script>
+  <script defer src="js/pixel-scene.js?v=20261217-story2"></script>
+  <script defer src="js/home-music.js?v=20261217-arcade"></script>
+  <script defer src="js/header-arcade.js?v=20261217-arcade"></script>
 </body>
 
 </html>

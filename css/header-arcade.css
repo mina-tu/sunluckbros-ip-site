@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Arcade Header（新款：遊戲開場 / PRESS START 風格）
+   - 原始 header（.navbar）完整保留，靠 <html> 上的 class 切換：
+       html.hdr-arcade  → 顯示新款 .ah，隱藏原本 .navbar
+       沒有這個 class   → 跟原本一模一樣
+   - 切換方式：網址加 ?header=classic 或 ?header=arcade（會記在瀏覽器）
+   ========================================================================== */
+
+:root {
+  --ah-ink: #14091c;
+  --ah-panel-top: #2e1a3f;
+  --ah-panel-bot: #1b0f27;
+  --ah-gold: #ffc23d;
+  --ah-gold-hi: #fff0b8;
+  --ah-gold-lo: #d9771a;
+  --ah-orange: #ff6a00;
+  --ah-cream: #fff4dc;
+  --ah-mute: #bfaad2;
+  --ah-line: #5d4470;
+  --ah-h: 64px;
+  --ah-step: 4px;
+  /* 像素階梯圓角（兩階） */
+  --ah-notch: polygon(
+    0 calc(var(--ah-step) * 2), var(--ah-step) calc(var(--ah-step) * 2), var(--ah-step) var(--ah-step), calc(var(--ah-step) * 2) var(--ah-step), calc(var(--ah-step) * 2) 0,
+    calc(100% - var(--ah-step) * 2) 0, calc(100% - var(--ah-step) * 2) var(--ah-step), calc(100% - var(--ah-step)) var(--ah-step), calc(100% - var(--ah-step)) calc(var(--ah-step) * 2), 100% calc(var(--ah-step) * 2),
+    100% calc(100% - var(--ah-step) * 2), calc(100% - var(--ah-step)) calc(100% - var(--ah-step) * 2), calc(100% - var(--ah-step)) calc(100% - var(--ah-step)), calc(100% - var(--ah-step) * 2) calc(100% - var(--ah-step)), calc(100% - var(--ah-step) * 2) 100%,
+    calc(var(--ah-step) * 2) 100%, calc(var(--ah-step) * 2) calc(100% - var(--ah-step)), var(--ah-step) calc(100% - var(--ah-step)), var(--ah-step) calc(100% - var(--ah-step) * 2), 0 calc(100% - var(--ah-step) * 2)
+  );
+  --ah-notch-sm: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+}
+
+/* ---------- 模式切換 ---------- */
+.ah { display: none; }
+html.hdr-arcade .header > .navbar { display: none; }
+html.hdr-arcade .header > .ah { display: block; }
+html.hdr-arcade .header { padding: 0; pointer-events: none; }
+
+/* ---------- 外框：深色描邊 → 金色邊 → 面板 ---------- */
+.ah {
+  pointer-events: none;
+  padding: 26px 20px 0;
+  transition: padding .35s ease;
+  filter: drop-shadow(0 6px 0 rgba(70, 20, 0, .38));
+}
+.ah__frame {
+  pointer-events: auto;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3px;
+  background: var(--ah-ink);
+  clip-path: var(--ah-notch);
+  transform-origin: 50% 0;
+}
+/* 開機動畫：header 真正出現時（js 加上 .is-booted）才播放 */
+.ah.is-booted .ah__frame { animation: ahBoot .62s steps(6, end) both; }
+.ah.is-booted .ah__word { animation: ahType .48s steps(6, end) .6s both; }
+.ah.is-booted .ah__nav li { animation: ahPop .3s steps(3, end) both; animation-delay: calc(.85s + var(--i, 0) * .07s); }
+.ah.is-booted .ah__start { animation: ahPop .3s steps(3, end) 1.35s both; }
+.ah__rim {
+  padding: 3px;
+  background: linear-gradient(180deg, var(--ah-gold-hi) 0%, var(--ah-gold) 38%, var(--ah-gold-lo) 100%);
+  clip-path: var(--ah-notch);
+}
+.ah__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: var(--ah-h);
+  padding: 0 10px 0 18px;
+  background: linear-gradient(180deg, var(--ah-panel-top), var(--ah-panel-bot));
+  clip-path: var(--ah-notch);
+  transition: height .35s ease;
+}
+/* CRT 掃描線 + 上下斜面光 */
+.ah__panel::before,
+.ah__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ah__panel::before {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px);
+}
+.ah__panel::after {
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .09), inset 0 -3px 0 rgba(0, 0, 0, .35);
+}
+
+/* ---------- Logo ---------- */
+.ah__logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ah-cream);
+  text-decoration: none;
+}
+.ah__sun {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .45));
+}
+.ah__sun .rays-d { animation: ahTwinkle 1.6s steps(1, end) infinite; }
+.ah__logo:hover .ah__sun { animation: ahBob .5s steps(2, end) infinite; }
+.ah__word {
+  font-family: "Silkscreen", monospace;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--ah-cream);
+  text-shadow: 3px 3px 0 var(--ah-orange), 6px 6px 0 rgba(0, 0, 0, .35);
+  white-space: nowrap;
+}
+
+/* ---------- 選單（遊戲選單：▶ 游標選取） ---------- */
+.ah__nav {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+}
+.ah__nav ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ah__nav li {
+  position: relative;
+}
+/* 項目間的像素點分隔 */
+.ah__nav li + li::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--ah-line);
+}
+.ah__nav a {
+  position: relative;
+  display: block;
+  padding: 10px 16px 10px 24px;
+  font-family: var(--font-hero-sans, "Noto Sans TC", sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  color: var(--ah-mute);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .15s steps(2, end);
+}
+/* ▶ 像素游標 */
+.ah__nav a::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--ah-gold);
+  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 8px, 2px 8px, 2px 10px, 0 10px);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .12s steps(1, end), transform .18s steps(2, end);
+}
+/* 選中底線：虛線像素 */
+.ah__nav a::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 16px;
+  bottom: 2px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ah-gold) 0 4px, transparent 4px 6px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s steps(4, end);
+}
+.ah__nav a:hover,
+.ah__nav a:focus-visible,
+.ah__nav a[aria-current="true"] {
+  color: var(--ah-cream);
+  outline: none;
+}
+.ah__nav a:hover::before,
+.ah__nav a:focus-visible::before {
+  opacity: 1;
+  transform: none;
+  animation: ahBlink .8s steps(1, end) infinite;
+}
+.ah__nav a[aria-current="true"]::before { opacity: 1; transform: none; }
+.ah__nav a[aria-current="true"]::after,
+.ah__nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- 右側：音樂 / PRESS START / 漢堡 ---------- */
+.ah__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ah__sound,
+.ah__burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, .05);
+  box-shadow: inset 0 0 0 2px var(--ah-line);
+  clip-path: var(--ah-notch-sm);
+  color: var(--ah-cream);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .15s, box-shadow .15s, background .15s;
+}
+.ah__sound:hover,
+.ah__burger:hover,
+.ah__sound:focus-visible,
+.ah__burger:focus-visible {
+  outline: none;
+  color: var(--ah-gold);
+  box-shadow: inset 0 0 0 2px var(--ah-gold);
+  background: rgba(255, 194, 61, .08);
+}
+.ah__sound svg { width: 22px; height: 22px; pointer-events: none; }
+.ah__sound .speaker-muted { display: none; }
+.ah__sound:not([data-state="playing"]) .speaker-waves { display: none; }
+.ah__sound:not([data-state="playing"]) .speaker-muted { display: block; }
+.ah__sound[data-state="muted"] { color: var(--ah-mute); }
+.ah__sound[data-state="error"] { color: #ed986d; }
+.ah__sound.is-pending .speaker-waves { animation: homeMusicHint 1.2s steps(2, end) infinite; }
+
+/* 像素漢堡（三條 → X） */
+.ah__burger { display: none; }
+.ah__burger i {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+}
+.ah__burger i::before,
+.ah__burger i::after,
+.ah__burger i b {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: transform .2s steps(2, end), opacity .1s;
+}
+.ah__burger i::before { top: 0; }
+.ah__burger i b { top: 6px; }
+.ah__burger i::after { top: 12px; }
+.ah__burger.is-active i::before { transform: translateY(6px) rotate(45deg); }
+.ah__burger.is-active i b { opacity: 0; }
+.ah__burger.is-active i::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ARCADE（之後放遊戲連結） */
+.ah__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 16px;
+  font-family: "Silkscreen", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+  color: #2a1205;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--ah-gold);
+  clip-path: var(--ah-notch-sm);
+  box-shadow:
+    inset 3px 3px 0 var(--ah-gold-hi),
+    inset -3px -3px 0 var(--ah-gold-lo),
+    inset 0 -6px 0 rgba(0, 0, 0, .08);
+  transition: transform .08s steps(1, end), background .15s;
+}
+.ah__start-pad {
+  width: 22px;
+  height: 14px;
+  flex: none;
+  color: #2a1205;
+}
+.ah__start:hover .ah__start-pad { animation: ahBob .4s steps(2, end) infinite; }
+.ah__start-arrow {
+  width: 8px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 8px, 2px 8px, 2px 10px, 0 10px);
+  animation: ahBlink 1s steps(1, end) infinite;
+}
+.ah__start:hover { background: #ffd263; }
+.ah__start:hover .ah__start-arrow { animation: ahNudge .4s steps(2, end) infinite; }
+.ah__start:active { transform: translateY(2px); box-shadow: inset 3px 3px 0 var(--ah-gold-lo), inset -3px -3px 0 var(--ah-gold-hi); }
+.ah__start:focus-visible { outline: 2px solid var(--ah-cream); outline-offset: 3px; }
+
+/* ---------- 捲動後：收成精簡膠囊 ---------- */
+.header.compact .ah,
+.header.scrolled .ah { padding-top: 14px; }
+.header.compact .ah__panel,
+.header.scrolled .ah__panel { --ah-h: 54px; }
+.header.compact .ah__word,
+.header.scrolled .ah__word { font-size: 24px; }
+
+/* ---------- 新款模式下，全螢幕選單也換成遊戲選單 ---------- */
+html.hdr-arcade .menu { background: rgba(20, 9, 28, .97); }
+html.hdr-arcade .menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px);
+}
+html.hdr-arcade .menu a {
+  position: relative;
+  display: inline-block;
+  padding-left: 34px;
+  font-size: 30px;
+  letter-spacing: .12em;
+  color: var(--ah-mute);
+  transition: color .15s steps(2, end);
+}
+html.hdr-arcade .menu a:hover { font-size: 30px; color: var(--ah-cream); }
+html.hdr-arcade .menu a::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 12px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--ah-gold);
+  clip-path: polygon(0 0, 3px 0, 3px 3px, 6px 3px, 6px 6px, 9px 6px, 9px 10px, 6px 10px, 6px 13px, 3px 13px, 3px 16px, 0 16px);
+  opacity: 0;
+}
+html.hdr-arcade .menu a:hover::before { opacity: 1; animation: ahBlink .8s steps(1, end) infinite; }
+
+/* ---------- RWD ---------- */
+@media (max-width: 1180px) {
+  .ah__nav a { padding: 10px 12px 10px 22px; font-size: 14px; letter-spacing: .1em; }
+  .ah__nav a::before { left: 7px; }
+  .ah__nav a::after { left: 22px; right: 12px; }
+  .ah__panel { gap: 14px; }
+}
+@media (max-width: 1040px) {
+  .ah__nav { display: none; }
+  .ah__burger { display: grid; }
+  .ah__panel { grid-template-columns: auto 1fr; }
+  .ah__actions { justify-self: end; }
+}
+@media (max-width: 768px) {
+  :root { --ah-step: 3px; }
+  .ah { padding: 16px 12px 0; filter: drop-shadow(0 4px 0 rgba(70, 20, 0, .38)); }
+  .ah__panel { --ah-h: 54px; padding: 0 7px 0 12px; }
+  .header.compact .ah__panel,
+  .header.scrolled .ah__panel { --ah-h: 50px; }
+  .ah__sun { width: 32px; height: 32px; }
+  .ah__word,
+  .header.compact .ah__word,
+  .header.scrolled .ah__word { font-size: 20px; text-shadow: 2px 2px 0 var(--ah-orange), 4px 4px 0 rgba(0, 0, 0, .35); }
+  .ah__actions { gap: 6px; }
+  .ah__sound, .ah__burger { width: 36px; height: 36px; }
+  /* 手機只留音量 + 漢堡；ARCADE 收起 */
+  .ah__start { display: none; }
+  .header.compact .ah,
+  .header.scrolled .ah { padding-top: 10px; }
+  html.hdr-arcade .menu a,
+  html.hdr-arcade .menu a:hover { font-size: 22px; }
+}
+
+/* ---------- 開機動畫 ---------- */
+@keyframes ahBoot {
+  0% { transform: scale(.5, .04); opacity: 0; }
+  20% { transform: scale(.5, .04); opacity: 1; }
+  50% { transform: scale(1, .04); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes ahType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ahPop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ahBlink { 50% { opacity: 0; } }
+@keyframes ahTwinkle { 50% { opacity: .25; } }
+@keyframes ahBob { 50% { transform: translateY(-2px); } }
+@keyframes ahNudge { 50% { transform: translateX(3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ah.is-booted .ah__frame, .ah.is-booted .ah__word, .ah.is-booted .ah__nav li, .ah.is-booted .ah__start { animation: none; }
+  .ah__sun .rays-d, .ah__start-arrow, .ah__nav a::before { animation: none !important; }
+}
+
+
+
+/* Header palette and geometry follow the orange pixel hero below. */
+html.hdr-arcade .ah {
+  filter: drop-shadow(0 5px 0 #6d250f) drop-shadow(0 10px 16px rgba(34, 10, 5, .3));
+}
+html.hdr-arcade .ah__frame {
+  position: relative;
+  padding: 4px;
+  border: 3px solid #0b0604;
+  border-radius: 14px;
+  clip-path: none;
+  background: #516bf0;
+  box-shadow: 0 4px 0 #fa6a16, 0 8px 0 #0b0604;
+}
+html.hdr-arcade .ah__rim {
+  padding: 2px;
+  border-radius: 8px;
+  clip-path: none;
+  background: #fff0d9;
+}
+html.hdr-arcade .ah__panel {
+  overflow: hidden;
+  gap: 16px;
+  padding-inline: 34px;
+  border-radius: 5px;
+  clip-path: none;
+  background: linear-gradient(180deg, #30201d 0 18%, #1b1110 18% 78%, #0b0604 78%);
+  box-shadow: inset 0 3px 0 rgba(255, 240, 217, .15), inset 0 -4px 0 #0b0604;
+}
+html.hdr-arcade .ah__panel::before {
+  background:
+    radial-gradient(circle, rgba(255, 240, 217, .1) 1px, transparent 2px) 0 0 / 32px 28px,
+    linear-gradient(90deg, transparent, rgba(255, 145, 35, .08) 50%, transparent);
+}
+html.hdr-arcade .ah__logo { gap: 10px; }
+html.hdr-arcade .ah__sun {
+  padding: 4px;
+  border: 2px solid #0b0604;
+  border-radius: 6px;
+  background: #ff9b2e;
+  box-shadow: inset 2px 2px 0 #fff0d9, 3px 3px 0 #516bf0;
+  filter: none;
+}
+html.hdr-arcade .ah__word,
+html.hdr-arcade .header.compact .ah__word,
+html.hdr-arcade .header.scrolled .ah__word {
+  font-family: "Silkscreen", monospace;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: #fff0d9;
+  -webkit-text-stroke: 0;
+  text-shadow: 3px 3px 0 #516bf0, 5px 5px 0 #0b0604;
+}
+html.hdr-arcade .ah__nav ul { gap: 2px; }
+html.hdr-arcade .ah__nav li + li::before { display: none; }
+html.hdr-arcade .ah__nav a {
+  padding: 11px 12px 11px 23px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  color: #fff0d9;
+  letter-spacing: .06em;
+  font-weight: 800;
+  text-shadow: 1px 2px 0 #0b0604;
+}
+html.hdr-arcade .ah__nav a::before {
+  left: 8px;
+  background: #ff9b2e;
+  box-shadow: 2px 2px 0 #0b0604;
+}
+html.hdr-arcade .ah__nav a::after {
+  bottom: 3px;
+  background: repeating-linear-gradient(90deg, #ff9b2e 0 4px, transparent 4px 7px);
+}
+html.hdr-arcade .ah__nav a:hover,
+html.hdr-arcade .ah__nav a:focus-visible,
+html.hdr-arcade .ah__nav a[aria-current="true"] {
+  border-color: #516bf0;
+  background: #49332b;
+  box-shadow: inset 0 -3px 0 #21110d, 2px 3px 0 #0b0604;
+  color: #fff7e7;
+}
+html.hdr-arcade .ah__nav a[aria-current="true"] { color: #ffb444; }
+html.hdr-arcade .ah__sound,
+html.hdr-arcade .ah__burger {
+  border: 2px solid #0b0604;
+  border-radius: 5px;
+  background: #516bf0;
+  box-shadow: inset 2px 2px 0 #99a8ff, inset -3px -3px 0 #3448b4, 2px 3px 0 #0b0604;
+  clip-path: none;
+  color: #fff0d9;
+}
+html.hdr-arcade .ah__sound:hover,
+html.hdr-arcade .ah__burger:hover,
+html.hdr-arcade .ah__sound:focus-visible,
+html.hdr-arcade .ah__burger:focus-visible {
+  background: #6c82ff;
+  box-shadow: inset 2px 2px 0 #c0c9ff, inset -3px -3px 0 #3c51c7, 2px 3px 0 #0b0604;
+  color: #fff0d9;
+}
+html.hdr-arcade .ah__start {
+  border: 2px solid #0b0604;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fff0d9 0 18%, #ffb746 18% 75%, #f46a1d 75%);
+  box-shadow: inset 2px 2px 0 #fff8e8, inset -3px -3px 0 #bd4413, 3px 4px 0 #516bf0;
+  clip-path: none;
+  color: #21110d;
+  font-family: "Silkscreen", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+html.hdr-arcade .ah__start:hover {
+  background: linear-gradient(180deg, #fff8e8 0 18%, #ffd068 18% 75%, #ff8834 75%);
+  box-shadow: inset 2px 2px 0 #fff, inset -3px -3px 0 #cc541c, 3px 4px 0 #516bf0;
+}
+html.hdr-arcade .ah__start:active { transform: translateY(3px); box-shadow: inset 2px 2px 0 #fff8e8, inset -2px 2px 0 #bd4413; }
+html.hdr-arcade .ah__start-arrow { border-radius: 0; }
+@media (max-width: 1180px) {
+  html.hdr-arcade .ah__panel { gap: 9px; }
+  html.hdr-arcade .ah__nav a { padding-inline: 20px 8px; font-size: 13px; }
+  html.hdr-arcade .ah__nav a::before { left: 6px; }
+}
+@media (max-width: 768px) {
+  html.hdr-arcade .ah__frame { border-radius: 10px; }
+  html.hdr-arcade .ah__rim { border-radius: 5px; }
+  html.hdr-arcade .ah__panel { padding-inline: 21px; border-radius: 2px; }
+  html.hdr-arcade .ah__sun { padding: 2px; border-radius: 3px; }
+  html.hdr-arcade .ah__word,
+  html.hdr-arcade .header.compact .ah__word,
+  html.hdr-arcade .header.scrolled .ah__word { font-size: 20px; text-shadow: 2px 2px 0 #516bf0, 3px 3px 0 #0b0604; }
+}
+@media (max-width: 400px) {
+  html.hdr-arcade .ah__panel { padding-inline: 17px; }
+}
+
+/* Keep the lower edge clean; suppress the shared panel decoration. */
+html.hdr-arcade .ah__panel::after { display: none; }
