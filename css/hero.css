@@ -8,7 +8,7 @@
   --font-hero-sans: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif;
 
   position: relative;
-  height: 100svh;
+  height: calc(100svh / var(--zf, 1));
   min-height: 560px;
   padding-top: 56px;
   background: #fca63a;
@@ -130,7 +130,7 @@
 /* 第一階段小標：Hi, We are */
 .splashLabel {
   font-family: var(--font-hero-sans);
-  font-size: clamp(20px, 2.4vw, 30px);
+  font-size: clamp(20px, calc(2.4vw / var(--zf, 1)), 30px);
   font-weight: 500;
   letter-spacing: 0.18em;
   margin: 0 0 14px;
@@ -140,7 +140,7 @@
 /* 第一階段大字：SunLuckBros（逐字由下往上升起） */
 .splashWord {
   font-family: "Pixelify Sans", var(--font-hero-sans);
-  font-size: clamp(40px, 9vw, 96px);
+  font-size: clamp(40px, calc(9vw / var(--zf, 1)), 96px);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -159,7 +159,7 @@
 /* 第二階段大標題：Welcome to the SunLuckVerse. */
 .stageHeadline {
   font-family: var(--font-hero-sans);
-  font-size: clamp(22px, 4.2vw, 48px);
+  font-size: clamp(22px, calc(4.2vw / var(--zf, 1)), 48px);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.05;
@@ -196,7 +196,7 @@
   margin: 0;
   /* 外框線：奶油白字身 + 藍紫描邊，paint-order 讓描邊畫在字的外側 */
   color: #fff0d9;
-  -webkit-text-stroke: calc(0.035em + min(10pt, 1.8vw)) #516bf0;
+  -webkit-text-stroke: calc(0.035em + min(10pt, calc(1.8vw / var(--zf, 1)))) #516bf0;
   paint-order: stroke fill;
   text-shadow: 0 0.045em 0 rgba(43, 58, 143, 0.35);
 }
@@ -216,7 +216,7 @@
 }
 
 .sticker {
-  width: var(--w, clamp(84px, 9vw, 140px));
+  width: var(--w, clamp(84px, calc(9vw / var(--zf, 1)), 140px));
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -323,9 +323,11 @@
    * 背景素材的「顯示寬度」。無縫循環的關鍵：動畫位移距離必須等於此值。
    * 素材原始尺寸：城市 1344x650 / 步道 1344x48（手機版另有 1/2 尺寸）。
    * 城市依視窗高度放大，讓黑色天空剛好是原本（1:1 顯示）的一半：
-   * tile = 1344*(100svh+456px)/912，係數 = 1344/912 = 1.4737。
+   * tile = 1344*(calc(100svh / var(--zf, 1))+456px)/912，係數 = 1344/912 = 1.4737。
    */
-  --scene-tile-width: calc((100svh + 456px) * 1.4737);
+  /* --scene-scale：整體城市縮放（1 = 原本大小），建築物太大時調小 */
+  --scene-scale: .78;
+  --scene-tile-width: calc((calc(100svh / var(--zf, 1)) + 456px) * 1.4737 * var(--scene-scale));
 
   /* 地面（步道帶）顯示高度 = tile 寬度 × 48/1344 */
   --scene-ground-height: calc(var(--scene-tile-width) * 0.0357);
@@ -342,7 +344,7 @@
   /* 圖層錨定底部，上方自動以 #0b0604 補滿留給文字的天空 */
   position: relative;
   width: 100%;
-  height: 100svh;
+  height: calc(100svh / var(--zf, 1));
   overflow: hidden;
 
   /* 夜空底色：取自城市圖天空頂端的平均色，圖上緣可無痕銜接 */
@@ -510,14 +512,14 @@
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
 }
 .pixel-scene__label {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.7);
 }
 .pixel-scene__en {
-  font-size: clamp(28px, 2.6vw, 40px);
+  font-size: clamp(28px, calc(2.6vw / var(--zf, 1)), 40px);
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -525,7 +527,7 @@
 }
 .pixel-scene__zh {
   margin-top: 4px;
-  font-size: clamp(17px, 1.4vw, 21px);
+  font-size: clamp(17px, calc(1.4vw / var(--zf, 1)), 21px);
   font-weight: 700;
   line-height: 1.5;
 }
@@ -533,14 +535,14 @@
   margin-top: 12px;
 }
 .pixel-scene__body p {
-  font-size: clamp(14px, 1.05vw, 16px);
+  font-size: clamp(calc(16px + var(--home-fs-x, 0px)), calc(calc(calc(1.05vw / var(--zf, 1)) + 2px) + var(--home-fs-x, 0px)), calc(18px + var(--home-fs-x, 0px)));
   font-weight: 500;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.88);
 }
 .pixel-scene__closing {
   margin-top: 12px;
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(17px, calc(calc(1.15vw / var(--zf, 1)) + 2px), 20px);
   font-weight: 900;
   line-height: 1.6;
   letter-spacing: -0.02em;
@@ -555,10 +557,10 @@
 @media (max-width: 767px) {
   .pixel-scene__copy { top: 4%; bottom: 36%; }
   .pixel-scene__en { font-size: 24px; }
-  .pixel-scene__zh { font-size: 16px; }
+  .pixel-scene__zh { font-size: 18px; }
   .pixel-scene__body { margin-top: 8px; }
-  .pixel-scene__body p { font-size: 13px; line-height: 1.7; }
-  .pixel-scene__closing { font-size: 14px; margin-top: 8px; }
+  .pixel-scene__body p { font-size: calc(15px + var(--home-fs-x, 0px)); line-height: 1.7; }
+  .pixel-scene__closing { font-size: 16px; margin-top: 8px; }
 }
 
 /* 背景向左移動「一張素材的顯示寬度」→ 循環點完全接合 */
@@ -581,11 +583,12 @@
 }
 
 /* 手機版：改用 1/2 尺寸素材（672 寬），同樣依視窗高度放大讓黑天空減半
-   （sm 素材的橘色天際+城市高 228px → tile = 672*(100svh+228px)/456） */
+   （sm 素材的橘色天際+城市高 228px → tile = 672*(calc(100svh / var(--zf, 1))+228px)/456） */
 @media (max-width: 767px) {
   .pixel-scene {
     --pad: 16px;
-    --scene-tile-width: calc((100svh + 228px) * 1.4737);
+    --scene-scale: .8;
+    --scene-tile-width: calc((calc(100svh / var(--zf, 1)) + 228px) * 1.4737 * var(--scene-scale));
     --runner-h: 128px;
     --runner-left: 16%;
   }
@@ -622,7 +625,7 @@
 .pixel-scene__label {
   margin-bottom: 12px;
   font-family: "Silkscreen", monospace;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -637,7 +640,7 @@
 }
 .pixel-scene__zh {
   margin-top: 8px;
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size: clamp(18px, calc(calc(1.25vw / var(--zf, 1)) + 2px), 21px);
   font-weight: 500;
   letter-spacing: 0.24em;
   /* 寬字距會在最後一字後面多出空白，補回來才會真正置中 */
@@ -649,7 +652,7 @@
   max-width: 34em;
 }
 .pixel-scene__body p {
-  font-size: clamp(15px, 1.1vw, 17px);
+  font-size: clamp(calc(17px + var(--home-fs-x, 0px)), calc(calc(calc(1.1vw / var(--zf, 1)) + 2px) + var(--home-fs-x, 0px)), calc(19px + var(--home-fs-x, 0px)));
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0.04em;
@@ -661,18 +664,295 @@
 .pixel-scene__closing {
   margin-top: 24px;
   font-family: "Silkscreen", monospace;
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(15px, calc(calc(1vw / var(--zf, 1)) + 2px), 18px);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #ff8a1f;
 }
 
 @media (max-width: 767px) {
-  .pixel-scene__label { margin-bottom: 8px; font-size: 11px; }
+  .pixel-scene__label { margin-bottom: 8px; font-size: 13px; }
   .pixel-scene__en { font-size: 24px; }
-  .pixel-scene__zh { margin-top: 4px; font-size: 15px; letter-spacing: 0.2em; margin-right: -0.2em; }
+  .pixel-scene__zh { margin-top: 4px; font-size: 17px; letter-spacing: 0.2em; margin-right: -0.2em; }
   .pixel-scene__body { margin-top: 16px; }
-  .pixel-scene__body p { font-size: 14px; line-height: 1.7; letter-spacing: 0.02em; }
+  .pixel-scene__body p { font-size: calc(16px + var(--home-fs-x, 0px)); line-height: 1.7; letter-spacing: 0.02em; }
   .pixel-scene__body p + p { margin-top: 8px; }
-  .pixel-scene__closing { margin-top: 16px; font-size: 12px; }
+  .pixel-scene__closing { margin-top: 16px; font-size: 14px; }
+}
+
+/* 首頁桌機版預設以 75% 比例呈現（等同瀏覽器縮放 75%）
+   - 新版 Chrome/Firefox 的 zoom 會連 vw/vh 一起縮，所以 CSS 裡的 vw/vh 都寫成 calc(Nvw / var(--zf, 1)) 補回來
+   - Safari 等瀏覽器的 vw/vh 不會跟著縮：index.html <head> 偵測後把 --zf 改成 1（這裡的值只是 JS 執行前的預設）
+   - --zl 是實際縮放倍率（cqw 等以 CSS 像素計算的單位用）；JS 換算見 window.SLB_ZOOM */
+@media (min-width: 1025px) {
+  html.home-zoom {
+    zoom: .75;
+    --zf: .75;
+    --zl: .75;
+  }
+  /* navbar 與全螢幕選單維持原本 100% 大小：反向放大抵銷，裡面的 vw/vh 也回到 1 倍 */
+  html.home-zoom .header,
+  html.home-zoom .menu {
+    zoom: 1.333333;
+    --zf: 1;
+  }
+}
+
+/* 手機版預設 80% */
+@media (max-width: 768px) {
+  html.home-zoom {
+    zoom: .8;
+    --zf: .8;
+    --zl: .8;
+  }
+  html.home-zoom .header,
+  html.home-zoom .menu {
+    zoom: 1.25;
+    --zf: 1;
+  }
+}
+
+/* ==========================================================================
+   關於晴天兄弟：六段標題改成街機遊戲 LOGO（參考 PLAY GAMES 像素字＋FC 卡帶標題）
+   - 英文：Silkscreen 粗像素字，金色字面＋下半部橘色細條紋（像素色帶），
+     墨色粗描邊，往正下方長出藍色立體厚度
+   - 中文：DotGothic16 像素中文，奶油白→淺藍硬色階，墨色描邊＋往下的藍色厚度，
+     像卡帶標題下的副標
+   - 色帶用 background-size 一行一格，英文換行時每一行都有完整色帶
+   ========================================================================== */
+.pixel-scene__en {
+  font-family: "Silkscreen", "Jersey 25", monospace;
+  /* 長標題（第 4、6 段）用 --en-scale 縮小，讓六段標題長度接近 */
+  font-size: calc(clamp(30px, calc(3.2vw / var(--zf, 1)), 54px) * var(--en-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: transparent;
+  text-shadow: none;
+  background-image: linear-gradient(180deg,
+    #fff0d9 0 24%,
+    #ffc23d 24% 56%,
+    #fa6a16 56% 60%, #ffc23d 60% 64%,
+    #fa6a16 64% 69%, #ff9b2e 69% 73%,
+    #fa6a16 73% 100%);
+  background-size: 100% 1.2em;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(3px 0 0 #0b0604) drop-shadow(-3px 0 0 #0b0604)
+    drop-shadow(0 3px 0 #0b0604) drop-shadow(0 -3px 0 #0b0604)
+    drop-shadow(0 6px 0 #516bf0) drop-shadow(0 3px 0 #2f3fa8)
+    drop-shadow(0 3px 0 #0b0604);
+}
+
+.pixel-scene__zh {
+  margin-top: 14px;
+  font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+  font-size: clamp(22px, calc(1.9vw / var(--zf, 1)), 34px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: .18em;
+  margin-right: -.18em;
+  color: transparent;
+  text-shadow: none;
+  background-image: linear-gradient(180deg, #fff0d9 0 46%, #d6dcff 46% 66%, #8fa2ff 66% 100%);
+  background-size: 100% 1.25em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+    drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604)
+    drop-shadow(0 4px 0 #516bf0) drop-shadow(0 2px 0 #0b0604);
+}
+
+@media (max-width: 767px) {
+  .pixel-scene__en {
+    font-size: calc(min(28px, calc(6.4vw / var(--zf, 1))) * var(--en-scale, 1));
+    filter:
+      drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+      drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604)
+      drop-shadow(0 4px 0 #516bf0) drop-shadow(0 2px 0 #0b0604);
+  }
+  .pixel-scene__zh {
+    margin-top: 10px;
+    font-size: 20px;
+    letter-spacing: .16em;
+    margin-right: -.16em;
+    filter:
+      drop-shadow(1px 0 0 #0b0604) drop-shadow(-1px 0 0 #0b0604)
+      drop-shadow(0 1px 0 #0b0604) drop-shadow(0 -1px 0 #0b0604)
+      drop-shadow(0 3px 0 #516bf0) drop-shadow(0 1px 0 #0b0604);
+  }
+}
+
+/* ==========================================================================
+   關於晴天兄弟：背景捲動改用 background-position（修正右側變黑）
+   原本是整層 transform 往左移一個 tile 寬；首頁有整頁 zoom（75% / 80%），
+   部分瀏覽器（例如 Safari）的 transform 位移不跟著 zoom 縮放，移過頭就露出右邊黑底。
+   改成圖層固定滿版、只移動背景圖位置：位移與 background-size 永遠在同一個座標系，
+   任何瀏覽器、任何縮放都不會露底，循環接縫也一樣無縫。
+   ========================================================================== */
+.pixel-scene__layer {
+  right: 0;
+  width: auto;
+  will-change: auto;
+  animation-name: pixel-scene-pan;
+}
+/* 遠景改成 2px 一格的像素捲動，減少重繪次數 */
+.pixel-scene__far { animation-timing-function: steps(900); }
+
+@keyframes pixel-scene-pan {
+  from { background-position-x: 0; }
+  to   { background-position-x: calc(var(--scene-tile-width) * -1); }
+}
+
+/* ==========================================================================
+   關於晴天兄弟：內文排版收緊
+   - 行高 1.75 → 1.55、段距 12 → 6，標題到內文距離也縮短，整組更像一張「關卡說明卡」
+   - 內文改奶油白＋墨色硬陰影，跟上方像素標題同一套色
+   ========================================================================== */
+.pixel-scene__label {
+  margin-bottom: 14px;
+  font-size: 15px;
+  letter-spacing: .12em;
+}
+.pixel-scene__body {
+  margin-top: 18px;
+  max-width: 30em;
+}
+.pixel-scene__body p {
+  line-height: 1.55;
+  letter-spacing: .03em;
+  color: #fff0d9;
+  text-shadow: 0 2px 0 rgba(11, 6, 4, .65);
+}
+.pixel-scene__body p + p {
+  margin-top: 6px;
+}
+.pixel-scene__closing {
+  margin-top: 14px;
+}
+
+@media (max-width: 767px) {
+  .pixel-scene__label { margin-bottom: 10px; }
+  .pixel-scene__body { margin-top: 12px; }
+  .pixel-scene__body p { line-height: 1.5; }
+  .pixel-scene__body p + p { margin-top: 4px; }
+  .pixel-scene__closing { margin-top: 10px; }
+}
+
+/* ==========================================================================
+   第 6 段收尾「WELCOME TO THE SUNLUCKVERSE.」：遊戲開始畫面的 PRESS START
+   - js/pixel-scene.js 把每個字母包成 span（--i = 第幾個字），父層保留 aria-label 給 SEO／讀屏
+   - 金→橘硬色階字面、墨色描邊；前面一個閃爍的 ▶ 游標（字母不跳動）
+   - 只有目前顯示的那一段才播放
+   ========================================================================== */
+.pixel-scene__closing {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: 18px;
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(18px, calc(1.35vw / var(--zf, 1)), 26px);
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #ffc23d;
+  text-shadow: none;
+}
+.pixel-scene__closing::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: .42em 0 .42em .6em;
+  border-color: transparent transparent transparent #fff0d9;
+  filter: drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604) drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604);
+  animation: closingBlink 1s steps(1, end) infinite;
+}
+.pixel-scene__closing .ch {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(180deg, #fff0d9 0 30%, #ffc23d 30% 62%, #fa6a16 62% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* 描邊放在每個字母自己身上（放父層時部分瀏覽器不會畫出 background-clip 文字的外框） */
+  filter:
+    drop-shadow(3px 0 0 #0b0604) drop-shadow(-3px 0 0 #0b0604)
+    drop-shadow(0 3px 0 #0b0604) drop-shadow(0 -3px 0 #0b0604);
+}
+.pixel-scene__closing .sp { display: inline-block; width: .45em; }
+
+@keyframes closingBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.pixel-scene__slide:not(.is-active) .pixel-scene__closing::before {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .pixel-scene__closing {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .pixel-scene__closing .ch {
+    filter:
+      drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+      drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-scene__closing::before { animation: none; }
+}
+
+/* 關於晴天兄弟內文：依文案原本的斷行排版
+   - <br> 是文案指定的換行，桌機不限寬度，每一行完整呈現
+   - 文案中的空行 = 新段落，段落之間留出明顯間距 */
+.pixel-scene__body {
+  max-width: none;
+}
+.pixel-scene__body p {
+  text-wrap: pretty;
+}
+.pixel-scene__body p + p {
+  margin-top: 14px;
+}
+@media (max-width: 767px) {
+  .pixel-scene__body p + p { margin-top: 10px; }
+  /* 手機放不下一行時，只在標點（，、）或空白處換行，不把詞拆開 */
+  .pixel-scene__body p {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 桌機／平板：段落寬度直接取「最長那行」的寬度（max-content），只在文案的 <br> 換行；
+   萬一之後文案變長、超過可用寬度，max-width 會讓它在標點（，、）處換行，而不是被裁掉
+   （內容框依文字寬度收縮，部分瀏覽器量得太窄，最長那行原本會被多斷一次） */
+@media (min-width: 768px) {
+  .pixel-scene__slide-inner {
+    max-width: 100%;
+  }
+  .pixel-scene__body p {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-wrap: wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 首頁字級加大：style.css 的小字（18px 以下）寫成 calc(Npx + var(--home-fs, 0px))，
+   其他頁面沒有 home-zoom 所以 +0；--home-fs-x 是指定段落（Stake/Bybit 說明、Mindset 說明、
+   「不同領域，共同願景」、關於晴天兄弟內文）再額外加大的量 */
+html.home-zoom {
+  --home-fs: 2px;
+  --home-fs-x: 2px;
 }

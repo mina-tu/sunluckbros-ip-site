@@ -228,7 +228,7 @@ html {
     }
 
     .desktop-nav a {
-      font-size: 17px;
+      font-size: calc(17px + var(--home-fs, 0px));
     }
   }
 
@@ -455,7 +455,7 @@ html {
   }
 
   .marquee-text {
-    font-size: clamp(22px, 8vw, 34px);
+    font-size: clamp(22px, calc(8vw / var(--zf, 1)), 34px);
   }
 
   .marquee-icon {
@@ -476,25 +476,25 @@ html {
 /* Slides Pinning - Overscroll */
 .slide-section {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   transform-origin: center top;
   will-change: transform, opacity;
 }
 
 .slide-section .section-inner {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
 }
 
 /* stake 原本有 padding，pin 時建議放進 inner 比較穩 */
 .stake-section.slide-section {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   padding: 0;
 }
 
 .stake-section.slide-section .section-inner {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   /* 下方留白要夠：後面的跑馬燈是傾斜的，上方還帶 90px 黑影，
      留太少的話螢幕不夠高時黑影會斜斜蓋掉場景框的左下角 */
   padding: 120px 0 210px;
@@ -506,7 +506,7 @@ html {
 .stake-section {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   background: #000;
   overflow: hidden;
   padding: 120px 0 100px;
@@ -527,7 +527,7 @@ html {
   top: 42%;
   --stake-rotate: 0deg;
   transform: translate(-50%, -50%);
-  width: min(80vw, 1100px);
+  width: min(calc(80vw / var(--zf, 1)), 1100px);
   opacity: 0.9;
   filter: blur(1px) contrast(1.1) saturate(1.2);
   animation: stakeBgFloat 2.8s ease-in-out infinite;
@@ -550,12 +550,12 @@ html {
 .stake-container {
   position: relative;
   z-index: 2;
-  width: min(1240px, calc(100vw - 80px));
+  width: min(1240px, calc(calc(100vw / var(--zf, 1)) - 80px));
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(100vh - 220px);
+  min-height: calc(calc(100vh / var(--zf, 1)) - 220px);
 }
 
 /* 頭部 */
@@ -574,7 +574,7 @@ html {
 
 .stake-title {
   /* 「Stake 官方合作夥伴」字數多，縮到約 40pt（1280 寬 48px／1920 寬約 54px） */
-  font-size: clamp(48px, 2.8vw, 60px);
+  font-size: clamp(48px, calc(2.8vw / var(--zf, 1)), 60px);
   line-height: 0.9;
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -584,7 +584,7 @@ html {
 
 .stake-desc {
   max-width: 500px;
-  font-size: clamp(18px, 1vw, 20px);
+  font-size: clamp(calc(18px + var(--home-fs, 0px)), calc(calc(1vw / var(--zf, 1)) + var(--home-fs, 0px)), calc(20px + var(--home-fs, 0px)));
   line-height: 1.35;
   font-weight: 700;
   padding: 10px 10px;
@@ -651,7 +651,7 @@ html {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(360px, 28vw);
+  width: min(360px, calc(28vw / var(--zf, 1)));
   min-height: 380px;
   pointer-events: auto;
 }
@@ -749,7 +749,7 @@ html {
 }
 
 .stake-card-number {
-  font-size: clamp(60px, 5vw, 72px);
+  font-size: clamp(60px, calc(5vw / var(--zf, 1)), 72px);
   line-height: 1;
   font-weight: 900;
   color: #f5f5f5;
@@ -766,7 +766,7 @@ html {
 }
 
 .stake-card-title {
-  font-size: clamp(24px, 1vw, 40px);
+  font-size: clamp(24px, calc(1vw / var(--zf, 1)), 40px);
   line-height: 1;
   font-weight: 600;
   color: #fff;
@@ -781,7 +781,7 @@ html {
 
 .stake-card-text {
   max-width: 280px;
-  font-size: 16px;
+  font-size: calc(16px + var(--home-fs, 0px));
   line-height: 1.5;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.95);
@@ -831,7 +831,7 @@ html {
   }
 
   .stake-bg {
-    width: min(86vw, 900px);
+    width: min(calc(86vw / var(--zf, 1)), 900px);
     opacity: 0.78;
   }
 }
@@ -843,7 +843,7 @@ html {
 
   .stake-container {
     /* 手機兩側留 20px */
-    width: min(100vw - 40px, 1240px);
+    width: min(calc(100vw / var(--zf, 1)) - 40px, 1240px);
   }
 
   .stake-section {
@@ -852,13 +852,13 @@ html {
 
   .stake-title {
     /* 「Stake 官方合作夥伴」在手機分兩行，第二行六個字要放得進一行 */
-    font-size: clamp(44px, 13vw, 64px);
+    font-size: clamp(44px, calc(13vw / var(--zf, 1)), 64px);
     line-height: 1.05;
     margin-bottom: 18px;
   }
 
   .stake-desc {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
     line-height: 1.45;
   }
 
@@ -873,7 +873,7 @@ html {
     width: 345px;
     height: 400px;
     min-height: 400px;
-    max-width: calc(100vw - 32px);
+    max-width: calc(calc(100vw / var(--zf, 1)) - 32px);
     margin: 0 auto;
   }
 
@@ -894,13 +894,13 @@ html {
   }
 
   .stake-card-text {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
     max-width: none;
   }
 
   .stake-bg {
     --stake-rotate: 90deg;
-    width: 160vw;
+    width: calc(160vw / var(--zf, 1));
     top: 50%;
   }
 }
@@ -1087,7 +1087,7 @@ html {
   max-width: 915px;
   margin: 0;
   color: #303030;
-  font-size: clamp(14px, 1.37cqi, 16px);
+  font-size: clamp(calc(14px + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(1.37cqi + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(16px + var(--home-fs, 0px) + var(--home-fs-x, 0px)));
   font-weight: 700;
   line-height: 1.625;
 }
@@ -1163,7 +1163,7 @@ html {
 /* 網頁版（手機以外）：場景圖與橘色漸層滿版，拿掉藍框；文字卡維持內容寬度置中，
    「立即體驗」移到場景圖中 Stake 商店門口 */
 @media (min-width: 601px) {
-  /* 容器改滿版，標題列與文字卡各自限寬置中（不用 100vw，避免算進捲軸寬度而左右偏移） */
+  /* 容器改滿版，標題列與文字卡各自限寬置中（不用 calc(100vw / var(--zf, 1))，避免算進捲軸寬度而左右偏移） */
   .stake-container {
     width: 100%;
   }
@@ -1324,13 +1324,13 @@ html {
 
   .web3-showcase__title {
     margin: 0;
-    font-size: max(13px, 4.35cqi);
+    font-size: max(calc(13px + var(--home-fs, 0px)), calc(4.35cqi + var(--home-fs, 0px)));
     line-height: 2.2;
   }
 
   .web3-showcase__text {
     padding-right: 2.8cqi;
-    font-size: max(11px, 3.73cqi);
+    font-size: max(calc(11px + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(3.73cqi + var(--home-fs, 0px) + var(--home-fs-x, 0px)));
     font-weight: 400;
     line-height: 1.34;
   }
@@ -1341,7 +1341,7 @@ html {
     height: max(46px, 15cqi);
     margin-top: 3.4cqi;
     padding: 0 7cqi;
-    font-size: max(15px, 5cqi);
+    font-size: max(calc(15px + var(--home-fs, 0px)), calc(5cqi + var(--home-fs, 0px)));
     line-height: 1;
   }
 }
@@ -1366,13 +1366,13 @@ html {
   position: relative;
   background: #000;
   color: #fff;
-  padding: clamp(80px, 9vw, 140px) 0 clamp(24px, 3vw, 48px);
+  padding: clamp(80px, calc(9vw / var(--zf, 1)), 140px) 0 clamp(24px, calc(3vw / var(--zf, 1)), 48px);
   overflow: hidden;
 }
 
 /* 緊接在後的 WEB3 區塊把上方留白縮小，兩區才不會隔太遠 */
 .motion + .stake-section.slide-section .section-inner {
-  padding-top: clamp(40px, 5vw, 72px);
+  padding-top: clamp(40px, calc(5vw / var(--zf, 1)), 72px);
 }
 
 .motion__inner {
@@ -1386,9 +1386,9 @@ html {
 .motion__head {
   max-width: 1100px;
   /* 標題區往下移一點，離上方黑色留白遠一些 */
-  padding-top: clamp(24px, 3.4vw, 56px);
+  padding-top: clamp(24px, calc(3.4vw / var(--zf, 1)), 56px);
   /* 標題比卡片再往內縮一點（對齊設計稿） */
-  padding-left: clamp(0px, 4.5vw, 64px);
+  padding-left: clamp(0px, calc(4.5vw / var(--zf, 1)), 64px);
   margin: 0;
 }
 
@@ -1398,7 +1398,7 @@ html {
   inset: auto;
   z-index: 1;
   height: var(--line-w);
-  margin: clamp(28px, 3.5vw, 52px) 0 clamp(40px, 6vw, 90px);
+  margin: clamp(28px, calc(3.5vw / var(--zf, 1)), 52px) 0 clamp(40px, calc(6vw / var(--zf, 1)), 90px);
   background: var(--line-c);
 }
 
@@ -1407,8 +1407,8 @@ html {
 }
 
 .motion__title {
-  margin: 0 0 clamp(14px, 1.6vw, 24px);
-  font-size: clamp(28px, 3vw, 48px);
+  margin: 0 0 clamp(14px, calc(1.6vw / var(--zf, 1)), 24px);
+  font-size: clamp(28px, calc(3vw / var(--zf, 1)), 48px);
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: 0.02em;
@@ -1417,14 +1417,14 @@ html {
 .motion__desc {
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(14px, 1.15vw, 18px);
+  font-size: clamp(calc(14px + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(calc(1.15vw / var(--zf, 1)) + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(18px + var(--home-fs, 0px) + var(--home-fs-x, 0px)));
   font-weight: 700;
   line-height: 1.7;
 }
 
 /* 四欄錯落：欄內 padding-top 用 % 是相對「欄寬」，所以錯位比例在各尺寸都一致 */
 .motion__grid {
-  --motion-gap: clamp(16px, 3.4vw, 44px);
+  --motion-gap: clamp(16px, calc(3.4vw / var(--zf, 1)), 44px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--motion-gap);
@@ -1534,7 +1534,7 @@ html {
 }
 
 .poker__title {
-  font-size: clamp(100px, 6vw, 52px);
+  font-size: clamp(100px, calc(6vw / var(--zf, 1)), 52px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1607,7 +1607,7 @@ html {
 .poker__name {
   margin-bottom: 10px;
   color: #ff6a00;
-  font-size: clamp(20px, 2vw, 36px);
+  font-size: clamp(20px, calc(2vw / var(--zf, 1)), 36px);
   font-weight: 800;
   line-height: 1;
 }
@@ -1700,7 +1700,7 @@ html {
   }
 
   .poker__desc {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
     padding: 0;
   }
 }
@@ -1712,7 +1712,7 @@ html {
   position: relative;
   background: #000 url("../image/Adventure Content-bg.webp") center center / contain no-repeat;
   color: #fff;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   overflow: hidden;
 }
 
@@ -1728,10 +1728,10 @@ html {
 .adventure::after {
   content: "";
   position: absolute;
-  left: -14vw;
-  top: 40vh;
-  width: 54vw;
-  height: 54vw;
+  left: calc(-14vw / var(--zf, 1));
+  top: calc(40vh / var(--zf, 1));
+  width: calc(54vw / var(--zf, 1));
+  height: calc(54vw / var(--zf, 1));
   background: none;
   filter: none;
   z-index: 0;
@@ -1751,14 +1751,14 @@ html {
 
 .adventure__marquee--top {
   top: auto;
-  bottom: calc(18vh - 2vw);
+  bottom: calc(calc(18vh / var(--zf, 1)) - calc(2vw / var(--zf, 1)));
   transform: rotate(-4deg);
   z-index: 6;
 }
 
 .adventure__marquee--bottom {
   top: auto;
-  bottom: calc(11vh - 2vw);
+  bottom: calc(calc(11vh / var(--zf, 1)) - calc(2vw / var(--zf, 1)));
   transform: rotate(3.8deg);
   z-index: 5;
   background: rgba(0, 0, 0, 0.84);
@@ -1795,7 +1795,7 @@ html {
 
 .adventure__inner {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   display: block;
   max-width: 1500px;
   margin: 0 auto;
@@ -1806,8 +1806,8 @@ html {
 .adventure__rail {
   position: absolute;
   top: 0;
-  height: 100vh;
-  width: clamp(120px, 16vw, 220px);
+  height: calc(100vh / var(--zf, 1));
+  width: clamp(120px, calc(16vw / var(--zf, 1)), 220px);
   pointer-events: none;
   z-index: 1;
 }
@@ -1825,13 +1825,13 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   width: min(100%, 1180px);
   min-width: 0;
   margin: 0 auto;
   text-align: center;
-  padding: 0 clamp(24px, 7vw, 120px);
-  transform: translateY(-14vw);
+  padding: 0 clamp(24px, calc(7vw / var(--zf, 1)), 120px);
+  transform: translateY(calc(-14vw / var(--zf, 1)));
   z-index: 2;
 }
 
@@ -1848,7 +1848,7 @@ html {
   width: min(100%, 980px);
   max-width: 980px;
   margin: 0 auto;
-  font-size: clamp(12px, 4.4vw, 52px);
+  font-size: clamp(12px, calc(4.4vw / var(--zf, 1)), 52px);
   line-height: 1.25;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -1866,13 +1866,13 @@ html {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: clamp(28px, 2.6vw, 40px);
+  font-size: clamp(28px, calc(2.6vw / var(--zf, 1)), 40px);
   line-height: 1.15;
 }
 
 .adventure__scene {
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: calc(13px + var(--home-fs, 0px));
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.6;
@@ -1929,18 +1929,18 @@ html {
 }
 
 /* 左邊：奇數 */
-.adventure__icon--01 { width: clamp(200px, 20vw, 710px); }
-.adventure__icon--03 { width: clamp(200px, 30vw, 300px); }
-.adventure__icon--05 { width: clamp(130px, 19vw, 800px); }
-.adventure__icon--07 { width: clamp(100px, 20vw, 500px); }
-.adventure__icon--09 { width: clamp(150px, 17vw, 500px); }
+.adventure__icon--01 { width: clamp(200px, calc(20vw / var(--zf, 1)), 710px); }
+.adventure__icon--03 { width: clamp(200px, calc(30vw / var(--zf, 1)), 300px); }
+.adventure__icon--05 { width: clamp(130px, calc(19vw / var(--zf, 1)), 800px); }
+.adventure__icon--07 { width: clamp(100px, calc(20vw / var(--zf, 1)), 500px); }
+.adventure__icon--09 { width: clamp(150px, calc(17vw / var(--zf, 1)), 500px); }
 
 /* 右邊：偶數 */
-.adventure__icon--02 { width: clamp(300px, 22vw, 500px); }
-.adventure__icon--04 { width: clamp(300px, 10vw, 800px); }
-.adventure__icon--06 { width: clamp(120px, 20vw, 210px); }
-.adventure__icon--08 { width: clamp(140px, 30vw, 800px); }
-.adventure__icon--10 { width: clamp(130px, 15vw, 220px); }
+.adventure__icon--02 { width: clamp(300px, calc(22vw / var(--zf, 1)), 500px); }
+.adventure__icon--04 { width: clamp(300px, calc(10vw / var(--zf, 1)), 800px); }
+.adventure__icon--06 { width: clamp(120px, calc(20vw / var(--zf, 1)), 210px); }
+.adventure__icon--08 { width: clamp(140px, calc(30vw / var(--zf, 1)), 800px); }
+.adventure__icon--10 { width: clamp(130px, calc(15vw / var(--zf, 1)), 220px); }
 
 @media (max-width: 1100px) {
   .adventure__inner {
@@ -1948,43 +1948,43 @@ html {
   }
 
   .adventure__rail {
-    width: clamp(96px, 14vw, 170px);
+    width: clamp(96px, calc(14vw / var(--zf, 1)), 170px);
   }
 
   .adventure__content {
     width: min(100%, 860px);
-    padding: 0 clamp(16px, 5vw, 56px);
+    padding: 0 clamp(16px, calc(5vw / var(--zf, 1)), 56px);
   }
 
   .adventure__line {
-    font-size: clamp(26px, 3vw, 36px);
+    font-size: clamp(26px, calc(3vw / var(--zf, 1)), 36px);
     max-width: 760px;
   }
 
   /* 平板尺寸個別控制，避免 icon 過大重疊 */
-  .adventure__icon--01 { width: clamp(160px, 50vw, 360px); }
-  .adventure__icon--02 { width: clamp(190px, 24vw, 420px); }
-  .adventure__icon--03 { width: clamp(140px, 18vw, 260px); }
-  .adventure__icon--04 { width: clamp(170px, 20vw, 360px); }
-  .adventure__icon--05 { width: clamp(120px, 16vw, 300px); }
-  .adventure__icon--06 { width: clamp(100px, 14vw, 190px); }
-  .adventure__icon--07 { width: clamp(110px, 15vw, 240px); }
-  .adventure__icon--08 { width: clamp(140px, 20vw, 360px); }
-  .adventure__icon--09 { width: clamp(130px, 17vw, 280px); }
-  .adventure__icon--10 { width: clamp(110px, 14vw, 190px); }
+  .adventure__icon--01 { width: clamp(160px, calc(50vw / var(--zf, 1)), 360px); }
+  .adventure__icon--02 { width: clamp(190px, calc(24vw / var(--zf, 1)), 420px); }
+  .adventure__icon--03 { width: clamp(140px, calc(18vw / var(--zf, 1)), 260px); }
+  .adventure__icon--04 { width: clamp(170px, calc(20vw / var(--zf, 1)), 360px); }
+  .adventure__icon--05 { width: clamp(120px, calc(16vw / var(--zf, 1)), 300px); }
+  .adventure__icon--06 { width: clamp(100px, calc(14vw / var(--zf, 1)), 190px); }
+  .adventure__icon--07 { width: clamp(110px, calc(15vw / var(--zf, 1)), 240px); }
+  .adventure__icon--08 { width: clamp(140px, calc(20vw / var(--zf, 1)), 360px); }
+  .adventure__icon--09 { width: clamp(130px, calc(17vw / var(--zf, 1)), 280px); }
+  .adventure__icon--10 { width: clamp(110px, calc(14vw / var(--zf, 1)), 190px); }
 }
 
 @media (max-width: 900px) {
-  .adventure__icon--01 { width: clamp(130px, 18vw, 280px); }
-  .adventure__icon--02 { width: clamp(150px, 20vw, 310px); }
-  .adventure__icon--03 { width: clamp(120px, 16vw, 220px); }
-  .adventure__icon--04 { width: clamp(140px, 18vw, 280px); }
-  .adventure__icon--05 { width: clamp(100px, 14vw, 220px); }
-  .adventure__icon--06 { width: clamp(90px, 12vw, 160px); }
-  .adventure__icon--07 { width: clamp(95px, 13vw, 180px); }
-  .adventure__icon--08 { width: clamp(120px, 16vw, 260px); }
-  .adventure__icon--09 { width: clamp(110px, 15vw, 220px); }
-  .adventure__icon--10 { width: clamp(95px, 12vw, 160px); }
+  .adventure__icon--01 { width: clamp(130px, calc(18vw / var(--zf, 1)), 280px); }
+  .adventure__icon--02 { width: clamp(150px, calc(20vw / var(--zf, 1)), 310px); }
+  .adventure__icon--03 { width: clamp(120px, calc(16vw / var(--zf, 1)), 220px); }
+  .adventure__icon--04 { width: clamp(140px, calc(18vw / var(--zf, 1)), 280px); }
+  .adventure__icon--05 { width: clamp(100px, calc(14vw / var(--zf, 1)), 220px); }
+  .adventure__icon--06 { width: clamp(90px, calc(12vw / var(--zf, 1)), 160px); }
+  .adventure__icon--07 { width: clamp(95px, calc(13vw / var(--zf, 1)), 180px); }
+  .adventure__icon--08 { width: clamp(120px, calc(16vw / var(--zf, 1)), 260px); }
+  .adventure__icon--09 { width: clamp(110px, calc(15vw / var(--zf, 1)), 220px); }
+  .adventure__icon--10 { width: clamp(95px, calc(12vw / var(--zf, 1)), 160px); }
 }
 
 @media (max-width: 768px) {
@@ -2004,22 +2004,22 @@ html {
 
   .adventure__marquee--top {
     top: auto;
-    bottom: calc(93vh - 2vw);
+    bottom: calc(calc(93vh / var(--zf, 1)) - calc(2vw / var(--zf, 1)));
     transform: rotate(-12deg);
   }
 
   .adventure__marquee--bottom {
     top: auto;
-    bottom: calc(12vh - 2vw);
+    bottom: calc(calc(12vh / var(--zf, 1)) - calc(2vw / var(--zf, 1)));
     transform: rotate(12deg);
   }
 
   .adventure__marquee .marquee-text {
-    font-size: clamp(18px, 5.4vw, 28px);
+    font-size: clamp(18px, calc(5.4vw / var(--zf, 1)), 28px);
   }
 
   .adventure__marquee .marquee-separator {
-    font-size: clamp(18px, 5.4vw, 28px);
+    font-size: clamp(18px, calc(5.4vw / var(--zf, 1)), 28px);
   }
 
   .adventure__marquee .marquee-icon {
@@ -2040,19 +2040,19 @@ html {
     padding: 0 8px;
     width: 100%;
     /* 往下移，避開上方斜跑馬燈 banner */
-    transform: translateY(calc(-21vh - 6vw));
+    transform: translateY(calc(calc(-21vh / var(--zf, 1)) - calc(6vw / var(--zf, 1))));
   }
 
   .adventure__line {
     /* 手機最長句（See you on the sunny side.）也要放得進一行 */
-    font-size: min(24px, 6vw);
+    font-size: min(24px, calc(6vw / var(--zf, 1)));
     font-weight: 500;
     line-height: 1.15;
     max-width: 100%;
   }
 
   .adventure__scene {
-    font-size: 13px;
+    font-size: calc(13px + var(--home-fs, 0px));
   }
 }
 
@@ -2089,7 +2089,7 @@ html {
 .cta-title {
   margin: 0;
   color: #ff5a00;
-  font-size: clamp(40px, 4vw, 55px);
+  font-size: clamp(40px, calc(4vw / var(--zf, 1)), 55px);
   line-height: 1.15;
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -2105,7 +2105,7 @@ html {
 
 .cta-copy p {
   margin: 0;
-  font-size: clamp(20px, 1.5vw, 24px);
+  font-size: clamp(calc(20px + var(--home-fs-x, 0px)), calc(calc(1.5vw / var(--zf, 1)) + var(--home-fs-x, 0px)), calc(24px + var(--home-fs-x, 0px)));
   line-height: 1.7;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.96);
@@ -2207,7 +2207,7 @@ html {
   }
 
   .cta-copy p {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px) + var(--home-fs-x, 0px));
     line-height: 1.65;
   }
 
@@ -2221,7 +2221,7 @@ html {
     min-width: 154px;
     height: 40px;
     padding: 0 26px;
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
   }
 }
 
@@ -2295,7 +2295,7 @@ html {
 }
 
 .footer-desc {
-  font-size: 18px;
+  font-size: calc(18px + var(--home-fs, 0px));
   line-height: 1.6;
   font-weight: 500;
 }
@@ -2339,7 +2339,7 @@ html {
 .footer-social a {
   color: #fff;
   text-decoration: none;
-  font-size: 16px;
+  font-size: calc(16px + var(--home-fs, 0px));
   font-weight: 700;
 }
 
@@ -2359,7 +2359,7 @@ html {
   left: 50%;
   bottom: -40px;
   transform: translateX(-50%);
-  font-size: clamp(180px, 24vw, 430px);
+  font-size: clamp(180px, calc(24vw / var(--zf, 1)), 430px);
   line-height: 0.82;
   font-weight: 900;
   letter-spacing: 6px;
@@ -2377,7 +2377,7 @@ html {
   transform: translateX(-50%);
   width: calc(100% - 80px);
   text-align: center;
-  font-size: 16px;
+  font-size: calc(16px + var(--home-fs, 0px));
   font-weight: 500;
   line-height: 1.6;
   z-index: 2;
@@ -2411,7 +2411,7 @@ html {
   }
 
   .footer-desc {
-    font-size: 18px;
+    font-size: calc(18px + var(--home-fs, 0px));
   }
 
   .footer-links-wrap {
@@ -2425,7 +2425,7 @@ html {
 
   .footer-bg-text {
     bottom: 24px;
-    font-size: clamp(120px, 22vw, 240px);
+    font-size: clamp(120px, calc(22vw / var(--zf, 1)), 240px);
   }
 
   .footer-copyright {
@@ -2435,7 +2435,7 @@ html {
     transform: none;
     width: 100%;
     margin-top: 180px;
-    font-size: 14px;
+    font-size: calc(14px + var(--home-fs, 0px));
   }
 }
 
@@ -2466,7 +2466,7 @@ html {
   }
 
   .footer-desc {
-    font-size: 14px;
+    font-size: calc(14px + var(--home-fs, 0px));
     line-height: 1.8;
   }
 
@@ -2482,11 +2482,11 @@ html {
   }
 
   .footer-links-wrap .footer-links:nth-child(2) {
-    margin-right: clamp(24px, 20vw, 60px);
+    margin-right: clamp(24px, calc(20vw / var(--zf, 1)), 60px);
   }
 
   .footer-links a {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
   }
 
   .footer-links li + li {
@@ -2506,13 +2506,13 @@ html {
 
   .footer-bg-text {
     bottom: 0;
-    font-size: clamp(100px, 18vw, 140px);
+    font-size: clamp(100px, calc(18vw / var(--zf, 1)), 140px);
     letter-spacing: 2px;
   }
 
   .footer-copyright {
     margin-top: 120px;
-    font-size: 12px;
+    font-size: calc(12px + var(--home-fs, 0px));
     line-height: 1.8;
   }
 
@@ -2628,7 +2628,7 @@ html {
     top: calc(39.28cqi * .90);
     min-height: 44px;
     padding: 6px clamp(18px, 1.6cqi, 28px);
-    font-size: clamp(15px, 1.05cqi, 20px);
+    font-size: clamp(calc(15px + var(--home-fs, 0px)), calc(1.05cqi + var(--home-fs, 0px)), calc(20px + var(--home-fs, 0px)));
     line-height: 1.4;
   }
 }
@@ -2834,7 +2834,7 @@ html {
   #stake .web3-showcase__cta {
     height: max(54px, 17cqi);
     padding: 0 8cqi;
-    font-size: max(17px, 5.6cqi);
+    font-size: max(calc(17px + var(--home-fs, 0px)), calc(5.6cqi + var(--home-fs, 0px)));
   }
 }
 
@@ -2973,7 +2973,7 @@ html {
 ========================= */
 .motion__title,
 .cta-title {
-  font-size: clamp(28px, 2.6vw, 40px);
+  font-size: clamp(28px, calc(2.6vw / var(--zf, 1)), 40px);
   line-height: 1.15;
 }
 
@@ -2989,7 +2989,7 @@ html {
 .cta-title__zh {
   display: block;
   margin-top: 6px;
-  font-size: clamp(17px, 1.4vw, 21px);
+  font-size: clamp(17px, calc(1.4vw / var(--zf, 1)), 21px);
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0;
@@ -2998,7 +2998,7 @@ html {
 
 .motion__desc,
 .cta-section .cta-copy p {
-  font-size: clamp(14px, 1.05vw, 16px);
+  font-size: clamp(calc(14px + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(calc(1.05vw / var(--zf, 1)) + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(16px + var(--home-fs, 0px) + var(--home-fs-x, 0px)));
   font-weight: 500;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.88);
@@ -3036,12 +3036,12 @@ html {
 
   .motion__title-zh,
   .cta-title__zh {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px));
   }
 
   .motion__desc,
   .cta-section .cta-copy p {
-    font-size: 14px;
+    font-size: calc(14px + var(--home-fs, 0px) + var(--home-fs-x, 0px));
   }
 }
 
@@ -3055,7 +3055,7 @@ html {
   }
 
   .stake-title {
-    font-size: min(34px, 8.4vw);
+    font-size: min(34px, calc(8.4vw / var(--zf, 1)));
     line-height: 1.15;
     white-space: nowrap;
     margin-bottom: 8px;
@@ -3067,7 +3067,7 @@ html {
 
   .stake-desc {
     padding: 0;
-    font-size: 14px;
+    font-size: calc(14px + var(--home-fs, 0px));
     line-height: 1.4;
     color: rgba(255, 255, 255, 0.78);
   }
@@ -3077,7 +3077,7 @@ html {
     margin: 20px 0 0;
     gap: 6px;
     padding: 9px 16px;
-    font-size: 14px;
+    font-size: calc(14px + var(--home-fs, 0px));
     border-width: 1.5px;
     box-shadow: 0 0 0 1px rgba(255, 90, 0, 0.18) inset;
   }
@@ -3107,9 +3107,9 @@ html {
 /* 晴天宇宙 voxel 物件：大／中／小三種尺寸，同一側上下兩個一定一大一小（js/script.js 輸送帶排列） */
 @media (min-width: 769px) {
   .adventure {
-    --adv-l: clamp(180px, 15.5vw, 280px);
-    --adv-m: clamp(140px, 12.5vw, 225px);
-    --adv-s: clamp(110px, 9.5vw, 165px);
+    --adv-l: clamp(180px, calc(15.5vw / var(--zf, 1)), 280px);
+    --adv-m: clamp(140px, calc(12.5vw / var(--zf, 1)), 225px);
+    --adv-s: clamp(110px, calc(9.5vw / var(--zf, 1)), 165px);
   }
   /* 左：01 大、03 小、05 中、07 小、09 中 */
   .adventure .adventure__icon--01 { width: var(--adv-l); }
@@ -3128,10 +3128,428 @@ html {
 
 /* 一起共創區內文（不同領域，共同願景…）：字級放大 2px */
 .cta-section .cta-copy p {
-  font-size: clamp(16px, calc(1.05vw + 2px), 18px);
+  font-size: clamp(calc(16px + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(calc(calc(1.05vw / var(--zf, 1)) + 2px) + var(--home-fs, 0px) + var(--home-fs-x, 0px)), calc(18px + var(--home-fs, 0px) + var(--home-fs-x, 0px)));
 }
 @media (max-width: 768px) {
   .cta-section .cta-copy p {
-    font-size: 16px;
+    font-size: calc(16px + var(--home-fs, 0px) + var(--home-fs-x, 0px));
+  }
+}
+
+/* THE SUNLUCK MINDSET：文字貼近下方影片區，讀起來是同一區塊 */
+.motion .motion__rule {
+  margin: clamp(20px, calc(2vw / var(--zf, 1)), 32px) 0 clamp(24px, calc(2.6vw / var(--zf, 1)), 44px);
+}
+
+/* THE SUNLUCK MINDSET：再貼近影片區（覆蓋上面的設定） */
+.motion .motion__rule {
+  margin: clamp(14px, 1.4vw, 22px) 0 clamp(4px, .6vw, 10px);
+}
+
+/* Footer 頂部橫線：首頁整頁縮放時仍維持 100% 比例下的長度（footer-inner 1360 寬、左右各 40 內距）
+   用 footer 自己的寬度（cqw，不含捲軸）而不是 100vw，有捲軸的電腦也不會超出右邊；
+   cqw 以 CSS 像素計算，乘上實際縮放倍率 --zl 換成螢幕寬度再算
+   transform 由 GSAP 做 scaleX 進場，所以置中用 margin，不用 translate */
+.site-footer {
+  container-type: inline-size;
+}
+.footer-top-line {
+  --fl-w: calc((min(1360px, 100cqw * var(--zl, 1)) - 80px) / var(--zl, 1));
+  width: var(--fl-w);
+  margin-left: calc(50% - var(--fl-w) / 2);
+}
+@media (max-width: 768px) {
+  .footer-top-line {
+    --fl-w: calc(100cqw - 48px / var(--zl, 1));
+  }
+}
+
+/* ==========================================================================
+   晴天宇宙分鏡文字：街機標題樣式（品牌色：奶油白 #fff0d9、橘 #ff9b2e / #fa6a16、藍 #516bf0、墨 #0b0604）
+   - Silkscreen 像素字，字面奶油白→金→橘硬色階
+   - 墨色描邊＋藍色立體厚度（filter 疊 drop-shadow，字面是漸層所以不能用 text-shadow）
+   - 兩側像素十字星閃爍，下方 6 格關卡進度條（--p = 第幾句）
+   ========================================================================== */
+.adventure__line {
+  --adv-ink: #0b0604;
+  --adv-blue: #516bf0;
+  --adv-blue-lo: #2f3fa8;
+  font-family: "Silkscreen", "Jersey 25", monospace;
+  font-size: clamp(36px, calc(3.6vw / var(--zf, 1)), 62px);
+  line-height: 1.2;
+  gap: .12em;
+}
+
+.adventure__phrase {
+  position: relative;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: transparent;
+  background: linear-gradient(180deg, #fff0d9 0 52%, #ffd27a 52% 70%, #ff9b2e 70% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(3px 0 0 var(--adv-ink)) drop-shadow(-3px 0 0 var(--adv-ink))
+    drop-shadow(0 3px 0 var(--adv-ink)) drop-shadow(0 -3px 0 var(--adv-ink))
+    drop-shadow(4px 4px 0 var(--adv-blue)) drop-shadow(3px 3px 0 var(--adv-blue-lo))
+    drop-shadow(2px 3px 0 var(--adv-ink));
+}
+
+/* 最後兩幕（太陽升起）：字面換成金→橘，像機台的 BONUS 字 */
+.adventure__line--sun .adventure__phrase,
+.adventure__line--final .adventure__phrase {
+  color: transparent;
+  background: linear-gradient(180deg, #fff0d9 0 30%, #ffc23d 30% 58%, #fa6a16 58% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 兩側像素十字星（4px 方塊用 box-shadow 拼成） */
+.adventure__phrase:first-child::before,
+.adventure__phrase:first-child::after {
+  content: "";
+  position: absolute;
+  top: -.1em;
+  width: 4px;
+  height: 4px;
+  color: #ffc23d;
+  background: currentColor;
+  box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor, -4px 0 0 currentColor, 4px 0 0 currentColor;
+  animation: advTwinkle 1.6s steps(1, end) infinite;
+}
+.adventure__phrase:first-child::before { left: -.9em; }
+.adventure__phrase:first-child::after {
+  right: -.9em;
+  top: auto;
+  bottom: .05em;
+  color: #8fa2ff;
+  animation-delay: .8s;
+}
+
+@keyframes advTwinkle {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: .15; }
+}
+
+/* 關卡進度條：6 格，亮到第 --p 格 */
+.adventure__line::after {
+  content: "";
+  width: 152px;
+  height: 14px;
+  margin-top: .45em;
+  box-shadow: 0 0 0 2px var(--adv-ink), 0 0 0 4px #fff0d9, 0 0 0 6px var(--adv-ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--adv-ink) 22px 26px),
+    linear-gradient(90deg, #ff9b2e 0 calc(var(--p, 1) * 26px), #3a2a24 0);
+}
+
+/* 最後一句拆成兩行（See you on / the sunny side.），不再橫向拉太長撞到兩側物件 */
+.adventure__line--final .adventure__phrase { font-size: .85em; }
+
+@media (max-width: 768px) {
+  .adventure__line {
+    font-size: min(25px, calc(6.4vw / var(--zf, 1)));
+    font-weight: 700;
+  }
+  .adventure__phrase {
+    filter:
+      drop-shadow(2px 0 0 var(--adv-ink)) drop-shadow(-2px 0 0 var(--adv-ink))
+      drop-shadow(0 2px 0 var(--adv-ink)) drop-shadow(0 -2px 0 var(--adv-ink))
+      drop-shadow(3px 3px 0 var(--adv-blue)) drop-shadow(1px 2px 0 var(--adv-ink));
+  }
+  .adventure__phrase:first-child::before { left: -.7em; }
+  .adventure__phrase:first-child::after { right: -.7em; }
+  .adventure__line::after {
+    width: 86px;
+    height: 8px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 11px, var(--adv-ink) 11px 15px),
+      linear-gradient(90deg, #ff9b2e 0 calc(var(--p, 1) * 15px), #3a2a24 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adventure__phrase:first-child::before,
+  .adventure__phrase:first-child::after { animation: none; }
+}
+
+/* ==========================================================================
+   品牌核心句：POWERED BY SUN. ／ DRIVEN BY LUCK.
+   - 上下兩句完整句子，兩句配色不同
+   - SUN 句：金→橘字面＋藍色厚度＋暖光；LUCK 句：奶油白→藍字面＋橘色厚度＋藍光（日與運互為對色）
+   - 句子出現後跑一次像素掃光（上句先、下句晚 0.5 秒），掃完才換下一句；時間由 js/script.js 控制
+   ========================================================================== */
+.adventure__phrase.adv-key {
+  position: relative;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-repeat: no-repeat;
+  background-size: 300% 100%, 100% 100%;
+  /* 掃光由 js/script.js 的分鏡時間軸控制（句子出現後才跑、跑完才換句） */
+  background-position: 160% 0, 0 0;
+}
+
+.adventure__phrase.adv-key--sun {
+  background-image:
+    linear-gradient(100deg, transparent 0 42%, rgba(255, 255, 255, .95) 42% 47%, transparent 47% 51%, rgba(255, 255, 255, .7) 51% 53%, transparent 53%),
+    linear-gradient(180deg, #fff0d9 0 28%, #ffc23d 28% 58%, #fa6a16 58% 100%);
+  filter:
+    drop-shadow(3px 0 0 #0b0604) drop-shadow(-3px 0 0 #0b0604)
+    drop-shadow(0 3px 0 #0b0604) drop-shadow(0 -3px 0 #0b0604)
+    drop-shadow(5px 5px 0 #516bf0) drop-shadow(3px 3px 0 #2f3fa8)
+    drop-shadow(2px 3px 0 #0b0604)
+    drop-shadow(0 0 22px rgba(255, 155, 46, .45));
+}
+
+.adventure__phrase.adv-key--luck {
+  background-image:
+    linear-gradient(100deg, transparent 0 42%, rgba(255, 255, 255, .95) 42% 47%, transparent 47% 51%, rgba(255, 255, 255, .7) 51% 53%, transparent 53%),
+    linear-gradient(180deg, #fff0d9 0 28%, #b9c4ff 28% 58%, #516bf0 58% 100%);
+  filter:
+    drop-shadow(3px 0 0 #0b0604) drop-shadow(-3px 0 0 #0b0604)
+    drop-shadow(0 3px 0 #0b0604) drop-shadow(0 -3px 0 #0b0604)
+    drop-shadow(5px 5px 0 #fa6a16) drop-shadow(3px 3px 0 #b8400c)
+    drop-shadow(2px 3px 0 #0b0604)
+    drop-shadow(0 0 22px rgba(81, 107, 240, .45));
+}
+
+/* 兩句之間留一點距離，光暈才不會糊在一起 */
+.adventure__line--sun { gap: .32em; }
+
+@media (max-width: 768px) {
+  .adventure__phrase.adv-key--sun {
+    filter:
+      drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+      drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604)
+      drop-shadow(3px 3px 0 #516bf0) drop-shadow(1px 2px 0 #0b0604)
+      drop-shadow(0 0 14px rgba(255, 155, 46, .45));
+  }
+  .adventure__phrase.adv-key--luck {
+    filter:
+      drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+      drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604)
+      drop-shadow(3px 3px 0 #fa6a16) drop-shadow(1px 2px 0 #0b0604)
+      drop-shadow(0 0 14px rgba(81, 107, 240, .45));
+  }
+}
+
+
+/* ==========================================================================
+   THE SUNLUCK MINDSET：街機遊戲 LOGO 標題（參考 CRT 掃描線＋斜體立體字）
+   - 英文在上：Silkscreen 像素字、往右斜，奶油白→金→橘硬色階＋CRT 橫向掃描線，
+     墨色描邊＋藍色立體厚度（同晴天宇宙分鏡字）
+   - 中文在下：DotGothic16 像素中文，放大到英文的一半左右，奶油白＋藍色投影（同 header logo）
+   ========================================================================== */
+.motion__title {
+  margin-bottom: clamp(18px, calc(1.8vw / var(--zf, 1)), 30px);
+}
+
+.motion__title-en {
+  display: block;
+  font-family: "Silkscreen", "Jersey 25", monospace;
+  font-size: clamp(26px, calc(calc(4.4vw / var(--zf, 1)) - 8px), 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+
+/* 一行標題：色階＋掃描線 */
+.motion__title-en > span {
+  display: inline-block;
+  transform: skewX(-8deg);
+  color: transparent;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 .055em, rgba(11, 6, 4, .5) .055em .08em),
+    linear-gradient(180deg, #fff0d9 0 30%, #ffc23d 30% 58%, #fa6a16 58% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(3px 0 0 #0b0604) drop-shadow(-3px 0 0 #0b0604)
+    drop-shadow(0 3px 0 #0b0604) drop-shadow(0 -3px 0 #0b0604)
+    drop-shadow(6px 6px 0 #516bf0) drop-shadow(3px 3px 0 #2f3fa8)
+    drop-shadow(2px 3px 0 #0b0604);
+}
+
+.motion__title-zh {
+  margin-top: .45em;
+  font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+  font-size: clamp(20px, calc(calc(2.4vw / var(--zf, 1)) - 4px), 38px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: .16em;
+  margin-right: -.16em;
+  color: #fff0d9;
+  text-shadow: 3px 3px 0 #516bf0, 5px 5px 0 #0b0604;
+}
+
+@media (max-width: 768px) {
+  .motion__title-en {
+    /* 一行放得下：隨螢幕寬度縮放，375 寬約 26px */
+    font-size: min(26px, calc(calc(7.6vw / var(--zf, 1)) - 3px));
+  }
+  .motion__title-en > span {
+    filter:
+      drop-shadow(2px 0 0 #0b0604) drop-shadow(-2px 0 0 #0b0604)
+      drop-shadow(0 2px 0 #0b0604) drop-shadow(0 -2px 0 #0b0604)
+      drop-shadow(4px 4px 0 #516bf0) drop-shadow(1px 2px 0 #0b0604);
+  }
+  .motion__title-zh {
+    font-size: min(17px, calc(calc(5.2vw / var(--zf, 1)) - 4px));
+    text-shadow: 2px 2px 0 #516bf0, 3px 3px 0 #0b0604;
+  }
+}
+
+/* Mindset 說明：桌機一行，螢幕窄時在逗號處換行，不會斷在詞中間 */
+.motion__desc p > span { display: inline-block; }
+
+/* ==========================================================================
+   Stake / Bybit 說明卡：遊戲聊天面板風格（文字內容不變，保留 SEO）
+   - 卡片：品牌藍底、墨色粗框、右下硬陰影＋上亮下暗的像素斜面，左下角一個對話框尾巴
+   - 平台標籤（stake / BYBIT）：橘底奶油字的大徽章，微微傾斜、墨色硬陰影
+   - 卡片標題：奶油白名牌（像留言板的使用者名稱牌），內文改奶油白
+   ========================================================================== */
+.web3-showcase__tag {
+  z-index: 2;
+  border-color: #0b0604;
+  background: #fa6a16;
+  color: #fff0d9;
+  text-shadow: 0 3px 0 #0b0604;
+  box-shadow: 4px 4px 0 #0b0604, inset 0 -4px 0 rgba(11, 6, 4, .28), inset 0 3px 0 rgba(255, 240, 217, .35);
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+}
+
+.web3-showcase__card {
+  border: 4px solid #0b0604;
+  border-radius: 6px;
+  background: #516bf0;
+  box-shadow:
+    6px 6px 0 #0b0604,
+    inset 0 4px 0 rgba(255, 255, 255, .18),
+    inset 0 -6px 0 rgba(11, 6, 4, .28);
+}
+
+/* 對話框尾巴：卡片左下角往下的像素三角（墨色描邊＋藍色內底）
+   卡片在桌機是 position: static（門口按鈕要以外框定位），所以尾巴不用絕對定位，
+   改成卡片 grid 的最後一格：往下推過 padding、蓋住下框線，再用負 margin 不撐高卡片 */
+.web3-showcase__card::after {
+  content: "";
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: 24px;
+  height: 24px;
+  margin: 0 0 -24px clamp(20px, 3cqi, 40px);
+  transform: translateY(clamp(12px, 1.1cqi, 13px));
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background:
+    linear-gradient(to right, #0b0604 0 4px, transparent 4px),
+    linear-gradient(to bottom right, #516bf0 0 calc(50% - 3px), #0b0604 calc(50% - 3px));
+  pointer-events: none;
+}
+
+/* 標題：名牌 */
+.web3-showcase__title {
+  justify-self: start;
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 2px 12px 3px;
+  border: 3px solid #0b0604;
+  border-radius: 4px;
+  background: #fff0d9;
+  color: #0b0604;
+  line-height: 1.45;
+  box-shadow: 3px 3px 0 #0b0604;
+}
+
+/* 內文：奶油白，深色硬陰影讓藍底上更清楚；撐滿卡片寬，不再右側留一塊空白 */
+.web3-showcase__text {
+  max-width: none;
+  text-wrap: pretty;
+  color: #fff0d9;
+  font-weight: 500;
+  text-shadow: 0 2px 0 rgba(11, 6, 4, .35);
+}
+
+@media (max-width: 600px) {
+  .web3-showcase__tag {
+    border-width: 2px;
+    border-color: #0b0604;
+    box-shadow: 3px 3px 0 #0b0604, inset 0 -3px 0 rgba(11, 6, 4, .28);
+  }
+  .web3-showcase__card {
+    border-width: 3px;
+    border-color: #0b0604;
+    box-shadow: 4px 4px 0 #0b0604, inset 0 3px 0 rgba(255, 255, 255, .18), inset 0 -4px 0 rgba(11, 6, 4, .28);
+    /* 平台徽章壓在卡片上緣約 6.8cqi，名牌往下讓開 */
+    padding-top: 8.5cqi;
+  }
+  .web3-showcase__card::after { display: none; }
+  .web3-showcase__title {
+    margin: 0 0 8px;
+    padding: 1px 8px 2px;
+    border-width: 2px;
+    line-height: 1.5;
+    box-shadow: 2px 2px 0 #0b0604;
+  }
+}
+
+/* ==========================================================================
+   場景 CTA 放到店門口地板
+   原本用 cqi 算高度，部分瀏覽器在首頁整頁 zoom 下會把 cqi 再縮一次，按鈕就跑到玻璃窗中間。
+   改成 top:0 ＋ margin-top 百分比：margin 的 % 一律以容器「寬度」計算，場景圖高度 = 寬度 × 比例，
+   所以任何瀏覽器、任何縮放都落在同一個位置。
+   - Stake 場景 10:3（高 = 30% 寬），按鈕中心放在高度約 90% → 27%
+   - Bybit 場景 3:1（高 = 33.33% 寬），按鈕中心放在高度約 85% → 28.3%
+   ========================================================================== */
+@media (min-width: 601px) {
+  #stake .web3-showcase__cta,
+  .web3-showcase--bybit .web3-showcase__cta {
+    top: 0;
+  }
+  #stake .web3-showcase__cta { margin-top: 27%; }
+  .web3-showcase--bybit .web3-showcase__cta { margin-top: 28.3%; }
+}
+
+/* ==========================================================================
+   THE SUNLUCK MINDSET 手機版：原本為了擠成一行只有 26px，比內文還不顯眼
+   改成兩行（THE SUNLUCK / MINDSET.）放大，中文副標也放大到比內文大一級
+   色階用 background-size 一行一格（repeat-y），換行後每一行都有完整的奶油白→金→橘
+   ========================================================================== */
+.motion__title-en > span {
+  background-size: auto, 100% 1.05em;
+  background-repeat: repeat, repeat-y;
+}
+
+@media (max-width: 768px) {
+  .motion__title-en {
+    white-space: normal;
+    font-size: min(36px, calc(calc(9.4vw / var(--zf, 1)) - 2px));
+    line-height: 1.05;
+  }
+  .motion__title-en > span {
+    text-wrap: balance;
+  }
+  .motion__title-zh {
+    margin-top: .55em;
+    font-size: min(23px, calc(6.2vw / var(--zf, 1)));
+  }
+  .motion__title {
+    margin-bottom: 20px;
+  }
+}
+
+/* 手機版場景 CTA（立即體驗／前往 Bybit）縮小：原本 Stake 54px、Bybit 46px 高，在卡片裡太搶眼 */
+@media (max-width: 600px) {
+  .web3-showcase__cta,
+  #stake .web3-showcase__cta {
+    height: max(40px, 12cqi);
+    margin-top: 3cqi;
+    padding: 0 5.5cqi;
+    font-size: max(calc(14px + var(--home-fs, 0px)), calc(4.2cqi + var(--home-fs, 0px)));
   }
 }

@@ -52,12 +52,25 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261217-motiondown" />
+  <link rel="stylesheet" href="css/style.css?v=20261221-mcta" />
   <link rel="stylesheet" href="css/home-music.css?v=20261120-audio4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Silkscreen:wght@400;700&family=Noto+Sans+TC:wght@500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/agents.css?v=20261124-picks" />
+  <link rel="stylesheet" href="css/agents.css?v=20261221-type3" />
+  <link rel="stylesheet" href="css/header-arcade.css?v=20261221-navblue" />
+  <!-- Header 版本切換：預設新款 arcade；網址加 ?header=classic 可切回原本版本（會記住） -->
+  <script>
+    (function () {
+      var mode = 'arcade';
+      try {
+        var q = new URLSearchParams(location.search).get('header');
+        if (q === 'classic' || q === 'arcade') localStorage.setItem('slbHeader', q);
+        mode = localStorage.getItem('slbHeader') || mode;
+      } catch (e) {}
+      if (mode === 'arcade') document.documentElement.classList.add('hdr-arcade');
+    })();
+  </script>
 </head>
 
 <body>
@@ -89,6 +102,59 @@
         </div>
       </div>
     </nav>
+    <!-- ===== 新款 Arcade Header（遊戲開場風格）；原本的 .navbar 保留在上面 ===== -->
+    <div class="ah">
+      <div class="ah__frame">
+        <div class="ah__rim">
+          <div class="ah__panel">
+            <a class="ah__logo" href="index.html" aria-label="SLBROS 晴天兄弟 回到首頁">
+              <svg class="ah__sun" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="#ffc23d" d="M7 1h2v2H7zM7 13h2v2H7zM1 7h2v2H1zM13 7h2v2h-2z" />
+                <path class="rays-d" fill="#ff8a1f" d="M3 3h2v2H3zM11 3h2v2h-2zM3 11h2v2H3zM11 11h2v2h-2z" />
+                <path fill="#ffc23d" d="M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z" />
+                <path fill="#ff8a1f" d="M5 10h1v1h4v-1h1v1h-1v1H6v-1H5z" />
+                <path fill="#fff0b8" d="M6 5h2v1H6zM5 6h1v1H5z" />
+                <path fill="#14091c" d="M4 7h8v1h-1v1H9V8H7v1H5V8H4z" />
+                <path fill="#14091c" d="M7 10h2v1H7z" />
+              </svg>
+              <span class="ah__word">SLBROS</span>
+            </a>
+
+            <nav class="ah__nav" aria-label="主選單">
+              <ul>
+                <li style="--i:0"><a href="index.html#about">晴天兄弟</a></li>
+                <li style="--i:1"><a href="index.html#stake">Web3</a></li>
+                <li style="--i:2"><a href="index.html#poker">撲克</a></li>
+                <li style="--i:3"><a href="index.html#bybit">交易所</a></li>
+                <li style="--i:4"><a href="agents.html" aria-current="true">成為代理</a></li>
+                <li style="--i:5"><a href="contact.html">商務合作</a></li>
+              </ul>
+            </nav>
+
+            <div class="ah__actions">
+              <button class="ah__sound" type="button" data-music-toggle data-state="playing" aria-pressed="true" aria-label="關閉音樂" title="關閉音樂">
+                <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor">
+                  <path d="M2 9h4V7h2V5h3v14H8v-2H6v-2H2z" />
+                  <path class="speaker-waves" d="M14 8h2v2h2v4h-2v2h-2v-3h2v-2h-2zM18 4h2v3h2v10h-2v3h-2v-4h2V8h-2z" />
+                  <path class="speaker-muted" d="M14 8h2v2h2V8h2v2h-2v4h2v2h-2v-2h-2v2h-2v-2h2v-4h-2z" />
+                </svg>
+              </button>
+              <!-- ARCADE 按鈕先隱藏；之後有遊戲連結再把下面整段取消註解、改 href
+              <a class="ah__start" href="index.html#adventure" aria-label="ARCADE 遊戲">
+                <svg class="ah__start-pad" viewBox="0 0 16 10" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor">
+                  <path d="M3 0h10v1h1v1h1v2h1v5h-1v1h-3V9h-1V8H5v1H4v1H1V9H0V4h1V2h1V1h1z" />
+                  <path fill="#ffc23d" d="M4 3h1v1h1v1H5v1H4V5H3V4h1zM11 3h1v1h-1zM12 4h1v1h-1z" />
+                </svg>
+                <span>ARCADE</span>
+                <span class="ah__start-arrow" aria-hidden="true"></span>
+              </a>
+              -->
+              <button class="ah__burger" type="button" aria-label="開啟選單" aria-controls="menu" aria-expanded="false"><i><b></b></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <nav class="menu" id="menu">
@@ -448,9 +514,10 @@
     <img class="custom-cursor__pointer" src="image/custom-pointer.webp" alt="" />
   </div>
 
-  <script defer src="js/script.js?v=20261014-shared-header"></script>
+  <script defer src="js/script.js?v=20261221-review"></script>
   <script defer src="js/agents.js?v=20261124-picks"></script>
-  <script defer src="js/home-music.js?v=20261120-audio4"></script>
+  <script defer src="js/home-music.js?v=20261218-pages"></script>
+  <script defer src="js/header-arcade.js?v=20261218-pages"></script>
 </body>
 
 </html>

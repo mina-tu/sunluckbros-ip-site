@@ -345,3 +345,11 @@
   .contact__book { top: 17%; height: 64%; }
   .contact__title { font-size: 34px; }
 }
+
+/* 新款 navbar（arcade header）比較高：桌機把整個書桌場景往下推，書本上緣不再被 navbar 蓋住
+   上方空出來的部分是 .contact 的黑底，和場景頂端的黑色漸層自然接起來 */
+@media (min-width: 901px) {
+  .contact {
+    padding-top: clamp(56px, 6vw, 96px);
+  }
+}

@@ -72,3 +72,33 @@
     });
   }, { threshold: 0.3 }).observe(story);
 })();
+
+/* 第 6 段收尾句：把每個字母包成 span（逐字套像素色階與描邊）
+   完整句子另外放一份在 .sr-only（視覺隱藏），螢幕閱讀器與搜尋引擎讀到的仍是整句；
+   拆開的字母整組 aria-hidden，不會被一個字一個字念出來 */
+(function () {
+  document.querySelectorAll(".pixel-scene__closing").forEach(function (el) {
+    var text = el.textContent.trim();
+    el.textContent = "";
+    var label = document.createElement("span");
+    label.className = "sr-only";
+    label.textContent = text;
+    el.appendChild(label);
+    var run = document.createElement("span");
+    run.className = "run";
+    run.setAttribute("aria-hidden", "true");
+    el.appendChild(run);
+    var i = 0;
+    Array.prototype.forEach.call(text, function (c) {
+      var span = document.createElement("span");
+      if (c === " ") {
+        span.className = "sp";
+      } else {
+        span.className = "ch";
+        span.style.setProperty("--i", i++);
+        span.textContent = c;
+      }
+      run.appendChild(span);
+    });
+  });
+})();

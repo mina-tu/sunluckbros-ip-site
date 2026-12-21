@@ -1,3 +1,9 @@
+// 首頁整頁縮放的換算倍率（index.html <head> 偵測後寫進 window.SLB_ZOOM；其他頁面沒有縮放 = 1）
+//   layoutZoom()：innerWidth / innerHeight（螢幕像素）→ CSS 像素
+//   coordZoom()：滑鼠 clientX/Y、getBoundingClientRect → CSS 像素（Safari 等瀏覽器座標已是 CSS 像素 = 1）
+const layoutZoom = () => (window.SLB_ZOOM && window.SLB_ZOOM.layout) || 1;
+const coordZoom = () => (window.SLB_ZOOM && window.SLB_ZOOM.coords) || 1;
+
 // ── 防右鍵 / 防拷保護 ──────────────────────────────────
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -451,8 +457,8 @@ document.querySelectorAll(".stake-card").forEach((card) => {
     if (!inner) return;
 
     const rect = inner.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = (e.clientX - rect.left) / coordZoom();
+    const y = (e.clientY - rect.top) / coordZoom();
 
     inner.style.setProperty("--x", `${x}px`);
     inner.style.setProperty("--y", `${y}px`);
@@ -564,6 +570,25 @@ function initAdventureStoryboard() {
   const ADVENTURE_FINAL_HOLD = 3.4;
   const lastIndex = lines.length - 1;
 
+  // 品牌核心句（.adv-key）：文字進場後依序跑一次像素掃光，掃完才換下一句
+  //   上句 0 秒開始、下句晚 0.5 秒，各 1.2 秒；掃完再停 0.8 秒才退場
+  const SHINE_DURATION = 1.2;
+  const SHINE_STAGGER = 0.5;
+  const SHINE_AFTER = 0.8;
+  const addShine = (tl, line) => {
+    const keys = line.querySelectorAll(".adv-key");
+    if (!keys.length) return 0;
+    keys.forEach((key, k) => {
+      tl.fromTo(key,
+        { backgroundPosition: "160% 0%, 0% 0%" },
+        { backgroundPosition: "-60% 0%, 0% 0%", duration: SHINE_DURATION, ease: "steps(10)", immediateRender: false },
+        k === 0 ? ">" : `<${SHINE_STAGGER}`);
+    });
+    return SHINE_DURATION + SHINE_STAGGER * (keys.length - 1);
+  };
+  // 停留時間：有掃光的句子，掃光本身已經佔了時間軸，掃完再停 SHINE_AFTER 秒就退場
+  const holdFor = (i, shine) => (shine ? SHINE_AFTER : i === lastIndex ? ADVENTURE_FINAL_HOLD : ADVENTURE_HOLD);
+
   // 太陽升起：最後一句出現時在 section 掛 is-sunrise，循環回第一句時拿掉
   const setSunrise = (on) => section.classList.toggle("is-sunrise", on);
   const addSunriseCues = (tl, i) => {
@@ -632,7 +657,7 @@ function initAdventureStoryboard() {
       const rail = icon.parentElement;
       return {
         x: () => side.dir * (icon.offsetWidth / 2 - rail.offsetWidth / 2 + EDGE_GAP + slot.inset),
-        y: () => slot.y * window.innerHeight,
+        y: () => slot.y * window.innerHeight / layoutZoom(),
         rotation: slot.rotate,
         scale: slot.scale,
         opacity: slot.opacity
@@ -678,7 +703,8 @@ function initAdventureStoryboard() {
       }
 
       // 停留（秒）
-      tl.to({}, { duration: i === lastIndex ? ADVENTURE_FINAL_HOLD : ADVENTURE_HOLD });
+      const shine = addShine(tl, line);
+      tl.to({}, { duration: holdFor(i, shine) });
 
       // 退場（整句淡出往上；最後一句留到收尾）
       if (i !== lines.length - 1) {
@@ -726,7 +752,8 @@ function initAdventureStoryboard() {
         ease: "none"
       });
 
-      tl.to({}, { duration: i === lastIndex ? ADVENTURE_FINAL_HOLD : ADVENTURE_HOLD });
+      const shine = addShine(tl, line);
+      tl.to({}, { duration: holdFor(i, shine) });
 
       if (i !== lines.length - 1) {
         tl.to(line, {
@@ -887,16 +914,16 @@ if (window.matchMedia("(min-width: 769px)").matches && customCursor) {
     }
 
     gsap.set(customCursor, {
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
+      x: window.innerWidth / 2 / layoutZoom(),
+      y: window.innerHeight / 2 / layoutZoom(),
       xPercent: -16,
       yPercent: -16,
       opacity: 1
     });
 
     window.addEventListener("mousemove", (e) => {
-      setCursorX(e.clientX);
-      setCursorY(e.clientY);
+      setCursorX(e.clientX / coordZoom());
+      setCursorY(e.clientY / coordZoom());
       showCursor();
     }, { passive: true });
 

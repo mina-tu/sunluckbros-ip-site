@@ -108,7 +108,9 @@
     var cs = getComputedStyle(heroTitle);
     var avail = heroTitle.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     heroWord.style.fontSize = "100px";
-    var w = heroWord.getBoundingClientRect().width;
+    // getBoundingClientRect 換回 CSS 像素才能跟 clientWidth 比（首頁整頁縮放，倍率由 index.html 偵測）
+    var coords = (window.SLB_ZOOM && window.SLB_ZOOM.coords) || 1;
+    var w = heroWord.getBoundingClientRect().width / coords;
     if (w > 0) heroWord.style.fontSize = (100 * avail * 0.76 / w) + "px";  // 佔容器 76% 寬
   }
   document.fonts.ready.then(fitHero);
