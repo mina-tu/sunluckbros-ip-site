@@ -956,3 +956,12 @@ html.home-zoom {
   --home-fs: 2px;
   --home-fs-x: 2px;
 }
+
+/* 城市背景縮小後，圖片上緣會落在畫面中段，露出一條硬邊（尤其黃昏、黃金時刻的天空比較亮）
+   用遮罩把圖片最上面一段淡出，接到上方深色夜空；位置跟著 tile 寬度算，縮放比例改了也不會再露邊
+   時段圖 1800×874（高 = 寬 × 0.4856），背景往下偏移 tile × 0.028，可見高度 ≈ tile × 0.4576 */
+.pixel-scene__far {
+  --scene-img-top: calc(var(--scene-tile-width) * .4576);
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--scene-img-top) - var(--scene-tile-width) * .14), transparent calc(var(--scene-img-top) - 2px));
+  mask-image: linear-gradient(to top, #000 calc(var(--scene-img-top) - var(--scene-tile-width) * .14), transparent calc(var(--scene-img-top) - 2px));
+}
