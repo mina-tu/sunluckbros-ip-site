@@ -228,19 +228,37 @@ function initMotionSection() {
     return;
   }
 
+  // 手機：一次只播「最靠近畫面」的一支，避免多支影片同時解碼造成捲動卡頓；
+  // 桌機維持原本「整面同時播放」的呈現（老闆確認桌機沒問題）。
+  const singleVideoMode = window.matchMedia("(max-width: 768px)").matches;
+  const ratios = new Map();
   const inView = new Set();
 
+  const applyPlayback = () => {
+    if (singleVideoMode) {
+      let best = null, bestRatio = 0;
+      ratios.forEach((r, v) => { if (r > bestRatio) { best = v; bestRatio = r; } });
+      inView.clear();
+      videos.forEach((v) => {
+        if (v === best && bestRatio > 0) { inView.add(v); v.play().catch(() => {}); }
+        else if (!v.paused) { v.pause(); }
+      });
+    } else {
+      videos.forEach((v) => {
+        if ((ratios.get(v) || 0) > 0) { inView.add(v); v.play().catch(() => {}); }
+        else { inView.delete(v); if (!v.paused) v.pause(); }
+      });
+    }
+  };
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) {
-        inView.add(target);
-        target.play().catch(() => {});
-      } else {
-        inView.delete(target);
-        target.pause();
-      }
-    });
-  }, { rootMargin: "200px 0px" });
+    entries.forEach((e) => ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+    applyPlayback();
+  }, {
+    // 手機用 0 邊界 → 比例反映「真的在畫面裡」，才能選到最該播的那支；桌機維持提前預備
+    rootMargin: singleVideoMode ? "0px" : "200px 0px",
+    threshold: [0, 0.25, 0.5, 0.75, 1]
+  });
 
   videos.forEach((v) => observer.observe(v));
 
@@ -272,37 +290,36 @@ if (stakeSection) {
 
   gsap.set([stakeTitle, stakeDesc, stakeGoBtn], { opacity: 0, y: 34 });
 
-  const stakeTimeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: stakeHead || stakeInner,
-      start: "top 90%",
-      end: "+=220",
-      scrub: true,
-      invalidateOnRefresh: true
+  // 桌機：沿用原本跟著捲動的 scrub 進場（老闆確認桌機沒問題）
+  // 手機：改成「進入畫面觸發一次」的淡入，不綁定每幀捲動，減少捲動時的卡頓
+  ScrollTrigger.matchMedia({
+    "(min-width: 769px)": () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stakeHead || stakeInner,
+          start: "top 90%",
+          end: "+=220",
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      });
+      tl.to(stakeTitle, { opacity: 1, y: 0, ease: "none", duration: 0.95 });
+      tl.to(stakeDesc, { opacity: 1, y: 0, ease: "none", duration: 1.05 }, 0.14);
+      tl.to(stakeGoBtn, { opacity: 1, y: 0, ease: "none", duration: 0.6 }, 0.2);
+    },
+    "(max-width: 768px)": () => {
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: stakeHead || stakeInner,
+          start: "top 85%",
+          once: true
+        }
+      })
+        .to(stakeTitle, { opacity: 1, y: 0, ease: "power2.out", duration: 0.6 })
+        .to(stakeDesc, { opacity: 1, y: 0, ease: "power2.out", duration: 0.6 }, 0.1)
+        .to(stakeGoBtn, { opacity: 1, y: 0, ease: "power2.out", duration: 0.5 }, 0.2);
     }
   });
-
-  /* 標題與小字回復整段淡入 */
-  stakeTimeline.to(stakeTitle, {
-    opacity: 1,
-    y: 0,
-    ease: "none",
-    duration: 0.95
-  });
-
-  stakeTimeline.to(stakeDesc, {
-    opacity: 1,
-    y: 0,
-    ease: "none",
-    duration: 1.05
-  }, 0.14);
-
-  stakeTimeline.to(stakeGoBtn, {
-    opacity: 1,
-    y: 0,
-    ease: "none",
-    duration: 0.6
-  }, 0.2);
 
 }
 
